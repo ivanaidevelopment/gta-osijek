@@ -1,0 +1,20 @@
+name: Something is broken
+description: Report a bug in the game
+title: "[bug] "
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what should have happened?
+    validations: {required: true}
+  - type: input
+    id: where
+    attributes:
+      label: Where in the game?
+      placeholder: Jug 2, next to the first building
+    validations: {required: true}
+  - type: input
+    id: device
+    attributes:
+      label: Phone or computer, and which browser?
+    validations: {required: true}

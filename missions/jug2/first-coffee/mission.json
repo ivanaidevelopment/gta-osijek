@@ -1,0 +1,28 @@
+{
+  "id": "jug2.first-coffee",
+  "title": {
+    "hr": "Prva kava",
+    "en": "First coffee"
+  },
+  "kvart": "jug2",
+  "giver": "barista",
+  "steps": [
+    {
+      "type": "go_to",
+      "target": [
+        20,
+        -15
+      ]
+    },
+    {
+      "type": "talk_to",
+      "character": "barista"
+    }
+  ],
+  "reward": {
+    "money": 50
+  },
+  "authors": [
+    "ivanaidevelopment"
+  ]
+}

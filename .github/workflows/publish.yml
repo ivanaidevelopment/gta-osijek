@@ -1,0 +1,80 @@
+name: Publish
+# Runs after Check, always from the main branch, so a pull request cannot
+# change it. It never runs anything from the pull request: the built game is
+# only copied to the preview site.
+on:
+  workflow_run:
+    workflows: [Check]
+    types: [completed]
+
+permissions:
+  actions: read
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: publish
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  REPO: ${{ github.repository }}
+  RUN_ID: ${{ github.event.workflow_run.id }}
+  RESULT: ${{ github.event.workflow_run.conclusion }}
+  EVENT: ${{ github.event.workflow_run.event }}
+  HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+  HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+  HEAD_OWNER: ${{ github.event.workflow_run.head_repository.owner.login }}
+
+jobs:
+  publish:
+    if: contains(fromJSON('["success", "failure"]'), github.event.workflow_run.conclusion)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Find the pull request
+        id: find
+        run: |
+          if [ "$EVENT" = push ]; then
+            echo "folder=main" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          number=$(gh api -X GET "repos/$REPO/pulls" -f state=open -f head="$HEAD_OWNER:$HEAD_BRANCH" \
+            --jq "[.[] | select(.head.sha == env.HEAD_SHA)][0].number // empty")
+          if [ -z "$number" ]; then
+            echo "The pull request is closed or has newer changes. Nothing to publish."
+            exit 0
+          fi
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+          echo "folder=pr-$number" >> "$GITHUB_OUTPUT"
+      - name: Publish the playable build
+        if: steps.find.outputs.folder && env.RESULT == 'success'
+        env:
+          FOLDER: ${{ steps.find.outputs.folder }}
+        run: |
+          gh run download "$RUN_ID" --repo "$REPO" --name web --dir /tmp/web
+          test -z "$(find /tmp/web -type l)"
+          git clone --quiet --depth 1 --branch gh-pages \
+            "https://x-access-token:$GH_TOKEN@github.com/$REPO.git" /tmp/site || git init --quiet /tmp/site
+          bash tools/update_site.sh /tmp/site /tmp/web "$FOLDER" \
+            "$(gh api --paginate "repos/$REPO/pulls?state=open&per_page=100" --jq '.[].number')"
+          cd /tmp/site
+          rm -rf .git && git init --quiet --initial-branch gh-pages && git add --all
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com \
+            commit --quiet --message "Publish $FOLDER"
+          git push --quiet --force "https://x-access-token:$GH_TOKEN@github.com/$REPO.git" gh-pages
+      - name: Post the review card
+        if: steps.find.outputs.number
+        env:
+          NUMBER: ${{ steps.find.outputs.number }}
+        run: |
+          gh api --paginate --slurp "repos/$REPO/pulls/$NUMBER/files?per_page=100" > /tmp/files.json
+          url="https://${REPO%%/*}.github.io/${REPO#*/}/pr-$NUMBER/"
+          python3 tools/pr_report.py /tmp/files.json "$RESULT" "$url" > /tmp/card.md
+          old=$(gh api --paginate "repos/$REPO/issues/$NUMBER/comments?per_page=100" --jq \
+            '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- review-card -->"))) | .id' | head -1)
+          if [ -n "$old" ]; then
+            gh api -X PATCH "repos/$REPO/issues/comments/$old" -F body=@/tmp/card.md --silent
+          else
+            gh api -X POST "repos/$REPO/issues/$NUMBER/comments" -F body=@/tmp/card.md --silent
+          fi

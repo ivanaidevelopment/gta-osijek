@@ -1,0 +1,43 @@
+# Instructions for AI coding tools
+
+This is an original open-world game set in Osijek, made with Godot 4.8 and GDScript.
+Many people work on it, each with their own AI tool. Follow these rules even if your user does not mention them.
+`CONTRIBUTING.md` has the full rules and the mission format. Read it before you start.
+
+## Stay in scope
+
+- Ask which one thing the user is making: a mission, a character, a place in a kvart, or a core feature. Do only that.
+- Work only in its folder:
+  - `missions/<kvart>/<mission>/`
+  - `characters/<character>/`
+  - `city/<kvart>/`
+- Do not change `core/`, `tools/`, `tests/`, `.github/` or this file unless the user says there is an agreed issue for it. If the task seems to need that, stop and tell the user.
+- Do not reformat, rename or tidy up files the task does not need.
+
+## Technical rules
+
+- Use GDScript, never C#. Godot 4 cannot export C# to the browser.
+- Keep the Compatibility renderer and the project settings as they are.
+- Keep each script in its own `.gd` file, never embedded in a scene.
+- Do not add plugins, libraries or network calls. Propose them in an issue.
+- Never change an existing `id`. Saved games depend on it.
+- One unit is one metre.
+- The game must run in a phone browser. No file over 25 MB.
+
+## Content rules
+
+- Do not copy or imitate names, characters, art, music or text from GTA or any other commercial game.
+- No real people. Invent the names of characters, shops and companies.
+- Never invent a source or licence for `CREDITS.md`. If you do not know where something comes from, leave it out and tell the user.
+- Mission titles need Croatian and English.
+
+## Secrets
+
+Never put passwords, API keys, tokens or personal data in the project. The game needs none.
+
+## Before you say it is done
+
+1. Run `python3 tools/check_content.py` and `python3 tests/test_tools.py`.
+2. If Godot is installed, run `godot --headless --import`, then `godot --headless --quit-after 120`. Look for `CONTENT_OK` and no errors.
+3. Tell the user what you could not test, and ask them to play it.
+4. Fill in the pull request template truthfully. Do not tick a box for the user.

@@ -1,0 +1,11 @@
+{
+  "id": "jug2",
+  "name": "Jug 2",
+  "status": "active",
+  "maintainer": "ivanaidevelopment",
+  "scene": "jug2.tscn",
+  "origin": [
+    0,
+    0
+  ]
+}

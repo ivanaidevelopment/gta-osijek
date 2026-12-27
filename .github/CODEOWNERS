@@ -1,0 +1,6 @@
+# The last matching line wins. Ivan approves everything to begin with.
+* @ivanaidevelopment
+
+# When a kvart has a trusted maintainer (with write access), add for example:
+# /city/retfala/      @ivanaidevelopment @their-login
+# /missions/retfala/  @ivanaidevelopment @their-login

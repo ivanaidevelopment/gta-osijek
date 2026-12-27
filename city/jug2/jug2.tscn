@@ -1,0 +1,97 @@
+[gd_scene format=3]
+
+[sub_resource type="BoxShape3D" id="gs"]
+size = Vector3(200, 1, 200)
+
+[sub_resource type="StandardMaterial3D" id="gm"]
+albedo_color = Color(0.36, 0.42, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="gmesh"]
+material = SubResource("gm")
+size = Vector3(200, 1, 200)
+
+[sub_resource type="BoxMesh" id="m0"]
+size = Vector3(12, 18, 10)
+
+[sub_resource type="BoxShape3D" id="s0"]
+size = Vector3(12, 18, 10)
+
+[sub_resource type="BoxMesh" id="m1"]
+size = Vector3(14, 30, 10)
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(14, 30, 10)
+
+[sub_resource type="BoxMesh" id="m2"]
+size = Vector3(12, 15, 10)
+
+[sub_resource type="BoxShape3D" id="s2"]
+size = Vector3(12, 15, 10)
+
+[sub_resource type="BoxMesh" id="m3"]
+size = Vector3(16, 24, 10)
+
+[sub_resource type="BoxShape3D" id="s3"]
+size = Vector3(16, 24, 10)
+
+[sub_resource type="BoxMesh" id="m4"]
+size = Vector3(40, 12, 10)
+
+[sub_resource type="BoxShape3D" id="s4"]
+size = Vector3(40, 12, 10)
+
+[node name="Jug2" type="Node3D"]
+
+[node name="Ground" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("gmesh")
+
+[node name="Shape" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("gs")
+
+[node name="Building1" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 9.0, -20)
+
+[node name="Mesh" type="MeshInstance3D" parent="Building1"]
+mesh = SubResource("m0")
+
+[node name="Shape" type="CollisionShape3D" parent="Building1"]
+shape = SubResource("s0")
+
+[node name="Building2" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 15.0, -24)
+
+[node name="Mesh" type="MeshInstance3D" parent="Building2"]
+mesh = SubResource("m1")
+
+[node name="Shape" type="CollisionShape3D" parent="Building2"]
+shape = SubResource("s1")
+
+[node name="Building3" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 7.5, 14)
+
+[node name="Mesh" type="MeshInstance3D" parent="Building3"]
+mesh = SubResource("m2")
+
+[node name="Shape" type="CollisionShape3D" parent="Building3"]
+shape = SubResource("s2")
+
+[node name="Building4" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 12.0, 14)
+
+[node name="Mesh" type="MeshInstance3D" parent="Building4"]
+mesh = SubResource("m3")
+
+[node name="Shape" type="CollisionShape3D" parent="Building4"]
+shape = SubResource("s3")
+
+[node name="Building5" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.0, -46)
+
+[node name="Mesh" type="MeshInstance3D" parent="Building5"]
+mesh = SubResource("m4")
+
+[node name="Shape" type="CollisionShape3D" parent="Building5"]
+shape = SubResource("s4")

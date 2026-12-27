@@ -1,0 +1,49 @@
+# How to add something
+
+You can write in Croatian or English.
+
+1. **Say what you want to make.** Open an issue with "I want to make something" and wait for a yes, so two people do not build the same thing.
+2. **Copy an example.** `missions/jug2/first-coffee/` for a mission, `characters/barista/` for a character, `city/jug2/` for a kvart.
+3. **Check it.** Run `python3 tools/check_content.py`. It says what is wrong and in which file.
+4. **Open a pull request.** Within a few minutes a review card appears with a link where anyone can play your version in the browser.
+5. **Ivan plays it and approves**, or asks for a change.
+
+## Rules
+
+- **One thing per pull request.** One mission, one character, one place or one core feature.
+- **Stay in your folder.** Open an issue before you change `core/`, because it affects every kvart.
+- **Never rename an `id` after it is merged.** Saved games depend on it.
+- **Only your own work, or work with a free licence** listed in `CREDITS.md`. Nothing from GTA or any other commercial game, and nothing traced from Google Maps or Street View.
+- **No real people.** Characters are invented. Use invented names for shops and companies too.
+- **No hate.** Crime is part of the story. Content that attacks people for nationality, religion, sex or orientation is not, and neither is content that mocks war victims.
+- **Keep it light.** The game has to run in a phone browser. No file over 25 MB.
+
+By opening a pull request you agree that your code is under MIT and your art, sound and writing under CC BY 4.0.
+
+## Using Claude or another AI
+
+AI tools are welcome. The project's instructions for them are in `AGENTS.md`, and `CLAUDE.md` points there. If your tool does not read either file by itself, tell it to read `AGENTS.md` first.
+
+- **You answer for it.** Be able to explain what the change does. "The AI wrote it" is not an answer to a review question.
+- **Play it yourself** before you open the pull request.
+- **Still one thing.** If the AI changed files outside your folder, undo those changes.
+- **Say so.** Tick the AI box in the pull request. It does not count against you.
+- **No secrets.** Never paste passwords, API keys or private data into the project.
+- **Check AI-made art and sound.** Its terms must allow sharing under CC BY 4.0, and it must not copy a known work. List the tool in `CREDITS.md`.
+
+## A mission
+
+The folder name and the kvart make the `id`: `missions/retfala/night-race/` is `retfala.night-race`.
+
+| Step type | Needs | Meaning |
+| --- | --- | --- |
+| `go_to` | `target: [x, z]` | Walk or drive to a point |
+| `drive_to` | `target: [x, z]` | Arrive in a vehicle |
+| `talk_to` | `character` | Talk to a character |
+| `collect` | `item` | Pick something up |
+
+The game loads mission files already. Playing them step by step is the next core feature.
+
+## A kvart
+
+One unit is one metre. `origin` in `kvart.json` places the kvart in the shared city, so neighbours line up. To take over an open kvart, open an issue first.

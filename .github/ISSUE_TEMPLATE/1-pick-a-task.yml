@@ -1,0 +1,21 @@
+name: I want to make something
+description: A mission, character, place or core feature you want to build
+title: "[idea] "
+body:
+  - type: dropdown
+    id: part
+    attributes:
+      label: Which part?
+      options: [Mission, Character, City (a place or a whole kvart), Core game]
+    validations: {required: true}
+  - type: dropdown
+    id: kvart
+    attributes:
+      label: Which kvart?
+      options: [Jug 2, Retfala, Sjenjak, Novi grad, Gornji grad, Tvrđa, Donji grad, Industrijska četvrt, None or all]
+    validations: {required: true}
+  - type: textarea
+    id: idea
+    attributes:
+      label: What will the player see or do?
+    validations: {required: true}

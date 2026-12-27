@@ -1,0 +1,62 @@
+name: Check
+# Runs on every pull request, including ones from strangers. It has no secrets
+# and read-only access. publish.yml does everything that needs write access.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GODOT: 4.8-stable
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check content files
+        run: |
+          python3 tools/check_content.py
+          python3 tests/test_tools.py
+      - uses: actions/cache@v6
+        id: godot
+        with:
+          path: ~/godot
+          key: godot-web-${{ env.GODOT }}
+      - name: Download Godot
+        if: steps.godot.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/godot /tmp/dl && cd /tmp/dl
+          base=https://github.com/godotengine/godot/releases/download/$GODOT
+          for file in "Godot_v${GODOT}_linux.x86_64.zip" "Godot_v${GODOT}_export_templates.tpz" SHA512-SUMS.txt; do
+            curl -fsSLO --retry 3 "$base/$file"
+          done
+          sha512sum --check --ignore-missing --strict SHA512-SUMS.txt
+          unzip -q "Godot_v${GODOT}_linux.x86_64.zip"
+          mv "Godot_v${GODOT}_linux.x86_64" ~/godot/godot
+          unzip -qj "Godot_v${GODOT}_export_templates.tpz" templates/web_nothreads_release.zip -d ~/godot
+      - name: Build the web version
+        run: |
+          templates=~/.local/share/godot/export_templates/${GODOT/-/.}
+          mkdir -p "$templates" build/web
+          cp ~/godot/web_nothreads_release.zip "$templates/"
+          ~/godot/godot --headless --import
+          ~/godot/godot --headless --export-release Web build/web/index.html
+      - name: Start the built game and make sure everything loads
+        run: |
+          ~/godot/godot --headless --main-pack build/web/index.pck --quit-after 120 2>&1 | tee run.log
+          grep -q CONTENT_OK run.log
+          ! grep -E 'SCRIPT ERROR|ERROR:' run.log
+      - uses: actions/upload-artifact@v7
+        with:
+          name: web
+          path: build/web
+          retention-days: 7

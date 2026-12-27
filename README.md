@@ -1,1 +1,28 @@
-# gta-osijek
+# Osijek (working title)
+
+A free, open source open-world game set in Osijek, built kvart by kvart.
+It is an original game: it is not connected to Rockstar Games or Take-Two.
+
+**Pick a part:**
+
+| Part | Folder | You need |
+| --- | --- | --- |
+| Missions | `missions/<kvart>/<mission>/` | A text editor |
+| Characters | `characters/<character>/` | A text editor, or Blender for models |
+| City | `city/<kvart>/` | Godot, or Blender for buildings |
+| Core game | `core/` | GDScript |
+
+Jug 2 is being built first. Every kvart whose `kvart.json` says `"status": "open"` is looking for a maintainer.
+
+## Run it
+
+1. Install [Godot 4.8](https://godotengine.org/download) (the standard version, not .NET).
+2. Open `project.godot` and press Play.
+
+Then read [CONTRIBUTING.md](CONTRIBUTING.md). Working with Claude or another AI? Its instructions are in [AGENTS.md](AGENTS.md).
+
+## Licence
+
+Code is under [MIT](LICENSE). Models, textures, sound and writing are under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Map data from OpenStreetMap
+stays under the [ODbL](https://opendatacommons.org/licenses/odbl/). See [CREDITS.md](CREDITS.md).
