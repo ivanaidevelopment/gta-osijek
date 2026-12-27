@@ -6,6 +6,9 @@ extends Node
 ## Play links start this far in front of the mission giver.
 const LINK_START_OFFSET := Vector3(0.0, 0.0, 6.0)
 
+## A play link counts once. Going to the main menu then really shows it.
+static var _is_link_used := false
+
 var library: ContentLibrary
 var progress := PlayerProgress.new()
 
@@ -133,6 +136,9 @@ func _apply_settings() -> void:
 
 ## Returns true if the game was opened with a play link.
 func _follow_play_link() -> bool:
+	if _is_link_used:
+		return false
+	_is_link_used = true
 	var mission_id := PlayLink.mission_id()
 	var kvart_id := PlayLink.kvart_id()
 	if library.missions.has(mission_id):
