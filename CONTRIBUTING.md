@@ -35,15 +35,26 @@ AI tools are welcome. The project's instructions for them are in `AGENTS.md`, an
 
 The folder name and the kvart make the `id`: `missions/retfala/night-race/` is `retfala.night-race`.
 
-| Step type | Needs | Meaning |
-| --- | --- | --- |
-| `go_to` | `target: [x, z]` | Walk or drive to a point |
-| `drive_to` | `target: [x, z]` | Arrive in a vehicle |
-| `talk_to` | `character` | Talk to a character |
-| `collect` | `item` | Pick something up |
+The player starts a mission by walking up to its `giver`, then does the steps in order.
 
-The game loads mission files already. Playing them step by step is the next core feature.
+| Step type | Needs | The step is done when |
+| --- | --- | --- |
+| `go_to` | `target` | The player reaches the point |
+| `collect` | `target`, `item` | The player reaches the item |
+| `talk_to` | `character` | The player reaches the character |
+
+Every step needs `text`, the task shown on screen. A step can also have `time_limit` in seconds (5 to 600) and `say`, lines spoken when the step is done. A mission can have an `intro`, lines spoken at the start. Write all text in Croatian and English: `{"hr": "...", "en": "..."}`.
+
+Points are `[x, z]` in metres, counted from the middle of the mission's kvart. The player walks 6 metres per second. `reward.money` is 0 to 1000.
+
+`godot --headless --script tests/play_missions.gd` plays every mission and says if one can't be finished.
+
+There are no cars yet, so there are no driving missions yet.
+
+## A character
+
+`position` is `[x, z]` inside the character's kvart. Until there is a 3D model, `color` (like `#8c5a3c`) gives the placeholder its colour. To use a model, put a `.tscn` in the same folder and name it in `scene`.
 
 ## A kvart
 
-One unit is one metre. `origin` in `kvart.json` places the kvart in the shared city, so neighbours line up. To take over an open kvart, open an issue first.
+One unit is one metre. `origin` in `kvart.json` places the kvart in the shared city, so neighbours line up. The origins are rough guesses until the real map is in. To take over an open kvart, open an issue first.

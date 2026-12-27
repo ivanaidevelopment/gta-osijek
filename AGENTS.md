@@ -38,6 +38,6 @@ Never put passwords, API keys, tokens or personal data in the project. The game 
 ## Before you say it is done
 
 1. Run `python3 tools/check_content.py` and `python3 tests/test_tools.py`.
-2. If Godot is installed, run `godot --headless --import`, then `godot --headless --quit-after 120`. Look for `CONTENT_OK` and no errors.
+2. If Godot is installed, run `godot --headless --import`, then `godot --headless --quit-after 120` (look for `CONTENT_OK` and no errors) and `godot --headless --script tests/play_missions.gd` (look for `MISSIONS_OK`).
 3. Tell the user what you could not test, and ask them to play it.
 4. Fill in the pull request template truthfully. Do not tick a box for the user.

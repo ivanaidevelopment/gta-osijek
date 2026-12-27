@@ -1,7 +1,12 @@
 {
   "id": "barista",
-  "name": "Placeholder barista",
+  "name": "Barista",
   "role": "mission_giver",
   "kvart": "jug2",
-  "fictional": true
+  "fictional": true,
+  "position": [
+    12,
+    -14
+  ],
+  "color": "#8c5a3c"
 }

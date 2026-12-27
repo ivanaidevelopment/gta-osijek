@@ -33,6 +33,27 @@ class CheckContent(unittest.TestCase):
         self.assertIn("id must be", self.errors_after(file, id="other"))
         self.assertIn("missing or wrong type", self.errors_after(file, title="x"))
 
+    def test_mission_details(self):
+        file = "missions/jug2/first-coffee/mission.json"
+        text = {"hr": "Kreni", "en": "Go"}
+        good = {"type": "go_to", "target": [1, 2], "text": text}
+        self.assertEqual("", self.errors_after(file, steps=[good]))
+        for change, problem in (
+            ({"text": {"hr": "Kreni"}}, "text in hr and en"),
+            ({"target": [1]}, "needs target"),
+            ({"time_limit": 0}, "time_limit"),
+            ({"say": ["hi"]}, "say must be"),
+            ({"type": "talk_to", "character": "main-character"}, "no position"),
+        ):
+            self.assertIn(problem, self.errors_after(file, steps=[{**good, **change}]))
+        self.assertIn("reward money", self.errors_after(file, steps=[good], reward={"money": 10**6}))
+
+    def test_character_details(self):
+        file = "characters/barista/character.json"
+        self.assertIn("needs position", self.errors_after(file, position=None))
+        self.assertIn("color must", self.errors_after(file, position=[1, 1], color="red"))
+        self.assertIn("same folder", self.errors_after(file, color="#ffffff", scene="../x.tscn"))
+
     def test_real_people_and_missing_scene(self):
         self.assertIn("fictional", self.errors_after("characters/barista/character.json", fictional=False))
         self.assertIn("does not exist", self.errors_after("city/jug2/kvart.json", scene="no.tscn"))

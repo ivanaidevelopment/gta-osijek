@@ -5,7 +5,8 @@ import re
 import sys
 from pathlib import Path
 
-STEP_TYPES = {"go_to": "target", "talk_to": "character", "drive_to": "target", "collect": "item"}
+STEP_TYPES = ("go_to", "talk_to", "collect")
+MAX_REWARD = 1000
 FIELDS = {
     "city": {"id": str, "name": str, "status": str, "maintainer": str, "scene": str, "origin": list},
     "missions": {"id": str, "title": dict, "kvart": str, "giver": str, "steps": list, "reward": dict, "authors": list},
@@ -17,6 +18,46 @@ MAX_FILE_MB = 25
 
 def is_point(value):
     return isinstance(value, list) and len(value) == 2 and all(type(n) in (int, float) for n in value)
+
+
+def is_text(value):
+    return isinstance(value, dict) and all(isinstance(value.get(lang), str) and value[lang].strip() for lang in ("hr", "en"))
+
+
+def is_lines(value):
+    return isinstance(value, list) and all(is_text(line) for line in value)
+
+
+def is_number(value, low, high):
+    return type(value) in (int, float) and low <= value <= high
+
+
+def scene_problem(folder, scene):
+    if not isinstance(scene, str) or not re.fullmatch(r"[a-z0-9_-]+\.tscn", scene):
+        return "scene must be a .tscn file name in the same folder"
+    return "" if (folder / scene).is_file() else f"scene {scene} does not exist"
+
+
+def step_problems(step, characters):
+    if not isinstance(step, dict) or step.get("type") not in STEP_TYPES:
+        return [f"type must be one of {', '.join(STEP_TYPES)}"]
+    problems = []
+    if not is_text(step.get("text")):
+        problems.append("needs text in hr and en")
+    if step["type"] == "talk_to":
+        if step.get("character") not in characters:
+            problems.append(f"has unknown character {step.get('character')}")
+        elif not is_point(characters[step["character"]][1].get("position")):
+            problems.append("talks to a character that has no position")
+    elif not is_point(step.get("target")):
+        problems.append("needs target [x, z]")
+    if step["type"] == "collect" and not step.get("item"):
+        problems.append("needs an item")
+    if "say" in step and not is_lines(step["say"]):
+        problems.append("say must be a list of lines with hr and en")
+    if "time_limit" in step and not is_number(step["time_limit"], 5, 600):
+        problems.append("time_limit must be 5 to 600 seconds")
+    return problems
 
 
 def check(root):
@@ -52,8 +93,8 @@ def check(root):
             errors.append(f"{name}: status must be open or active")
         if not is_point(kvart["origin"]):
             errors.append(f"{name}: origin must be [x, z] in metres")
-        if kvart["scene"] and not (root / name).parent.joinpath(kvart["scene"]).is_file():
-            errors.append(f"{name}: scene {kvart['scene']} does not exist")
+        if kvart["scene"] and scene_problem((root / name).parent, kvart["scene"]):
+            errors.append(f"{name}: {scene_problem((root / name).parent, kvart['scene'])}")
         if kvart["status"] == "active" and not (kvart["scene"] and kvart["maintainer"]):
             errors.append(f"{name}: an active kvart needs a scene and a maintainer")
     for name, character in found["characters"].values():
@@ -61,6 +102,12 @@ def check(root):
             errors.append(f"{name}: unknown kvart {character['kvart']}")
         if not character["fictional"]:
             errors.append(f"{name}: characters must be fictional, not real people")
+        if character["role"] != "player" and not is_point(character.get("position")):
+            errors.append(f"{name}: needs position [x, z] inside its kvart")
+        if "color" in character and not re.fullmatch(r"#[0-9a-fA-F]{6}", str(character["color"])):
+            errors.append(f"{name}: color must look like #8c5a3c")
+        if "scene" in character and scene_problem((root / name).parent, character["scene"]):
+            errors.append(f"{name}: {scene_problem((root / name).parent, character['scene'])}")
     for name, mission in found["missions"].values():
         if mission["kvart"] != Path(name).parts[1]:
             errors.append(f"{name}: kvart must match its folder")
@@ -68,22 +115,18 @@ def check(root):
             errors.append(f"{name}: unknown kvart {mission['kvart']}")
         if mission["giver"] not in found["characters"]:
             errors.append(f"{name}: unknown character {mission['giver']}")
-        if not all(mission["title"].get(lang) for lang in ("hr", "en")):
+        elif not is_point(found["characters"][mission["giver"]][1].get("position")):
+            errors.append(f"{name}: the giver has no position")
+        if "intro" in mission and not is_lines(mission["intro"]):
+            errors.append(f"{name}: intro must be a list of lines with hr and en")
+        if not is_number(mission["reward"].get("money"), 0, MAX_REWARD):
+            errors.append(f"{name}: reward money must be 0 to {MAX_REWARD}")
+        if not is_text(mission["title"]):
             errors.append(f"{name}: title needs hr and en")
         if not mission["steps"]:
             errors.append(f"{name}: needs at least one step")
         for number, step in enumerate(mission["steps"], 1):
-            kind = step.get("type") if isinstance(step, dict) else None
-            if kind not in STEP_TYPES:
-                errors.append(f"{name}: step {number} type must be one of {', '.join(STEP_TYPES)}")
-                continue
-            value = step.get(STEP_TYPES[kind])
-            if STEP_TYPES[kind] == "target" and not is_point(value):
-                errors.append(f"{name}: step {number} needs target [x, z]")
-            elif kind == "talk_to" and value not in found["characters"]:
-                errors.append(f"{name}: step {number} has unknown character {value}")
-            elif kind == "collect" and not value:
-                errors.append(f"{name}: step {number} needs an item")
+            errors += [f"{name}: step {number} {problem}" for problem in step_problems(step, found["characters"])]
     for path in root.rglob("*"):
         parts = path.relative_to(root).parts
         if parts[0] not in (".git", ".godot", "build") and path.is_file() and path.stat().st_size > MAX_FILE_MB * 2**20:
