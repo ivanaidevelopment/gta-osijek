@@ -11,9 +11,13 @@ Make the repository public first. On GitHub's free plan, Pages and rulesets do n
 
 ## Approve a change from your phone
 
-1. Open the pull request and read the review card.
-2. Tap **Play it** and try what the author describes.
-3. If the card has nothing under "Look closer at", approve and merge. If it lists something, read those files first.
+Ask Claude in the project to tell you about new changes and to merge the ones you like, or do it yourself:
+
+1. Open [Requests](https://ivanaidevelopment.github.io/gta-osijek/requests.html) from the game, and tap **Play**.
+2. 🟢 means new content only, no code, and all checks passed. 🟡 means read the points on the card first. 🔴 means don't approve yet.
+3. Tap **Approve on GitHub**, then approve and merge.
+
+The colours come from fixed rules, not from anyone reading the change, so 🟢 is not a promise.
 
 If a pull request changes `.github/`, `tools/` or `tests/`, its green check proves less, because it can change the checks themselves. The card marks these as "Project setup".
 
@@ -21,6 +25,14 @@ If the card says a change edits instructions for AI tools, read that file. It st
 
 Close a pull request without a long review if it does many things at once or the author cannot explain it. Ask for a smaller one.
 
-## Hand over a kvart
+## Give someone a role
 
-After a few good pull requests, give the person write access, set `maintainer` and `status` in the kvart's `kvart.json`, and add their line in `.github/CODEOWNERS`.
+A role lets one person approve missions and places in one kvart. Everything else stays with you.
+
+1. Turn on the ruleset above first. Without it, a person with access could merge anything.
+2. Open [Who makes the game](https://ivanaidevelopment.github.io/gta-osijek/contributors.html), choose the person and the kvart, and tap **Give role**. Claude prepares the change for you to merge. You can also just write to Claude: "give marko Retfala".
+3. Invite the person under [access](https://github.com/ivanaidevelopment/gta-osijek/settings/access). Only you can do this.
+
+Everyone can see that page, because GitHub shows the same names publicly. Only you can change a role.
+
+To put a person's name on a kvart, set `maintainer` and `status` in its `kvart.json`.

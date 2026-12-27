@@ -1,0 +1,10 @@
+{
+  "id": "jug2.kiosk",
+  "name": {"hr": "Crveni kiosk", "en": "Red kiosk"},
+  "kvart": "jug2",
+  "position": [26, 1.5],
+  "parts": [
+    {"shape": "box", "size": [4, 3, 3], "at": [0, 0, 0], "color": "#d94033"}
+  ],
+  "authors": ["ivanaidevelopment"]
+}

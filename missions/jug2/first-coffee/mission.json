@@ -8,15 +8,31 @@
   "giver": "barista",
   "steps": [
     {
-      "type": "go_to",
+      "type": "collect",
+      "item": "milk",
       "target": [
-        20,
-        -15
-      ]
+        2,
+        -44
+      ],
+      "text": {
+        "hr": "Uzmi mlijeko",
+        "en": "Pick up the milk"
+      }
     },
     {
       "type": "talk_to",
-      "character": "barista"
+      "character": "barista",
+      "text": {
+        "hr": "Vrati se baristi prije nego što se mlijeko pokvari",
+        "en": "Get back to the barista before the milk goes off"
+      },
+      "time_limit": 25,
+      "say": [
+        {
+          "hr": "Spasio si jutro. Kava je na račun kuće!",
+          "en": "You saved the morning. Coffee is on the house!"
+        }
+      ]
     }
   ],
   "reward": {
@@ -24,5 +40,11 @@
   },
   "authors": [
     "ivanaidevelopment"
+  ],
+  "intro": [
+    {
+      "hr": "Jutro! Ostala sam bez mlijeka. Možeš skoknuti po njega?",
+      "en": "Morning! I'm out of milk. Can you run and get some?"
+    }
   ]
 }

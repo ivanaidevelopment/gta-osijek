@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://pnlnsiahqgvo"]
+
+[ext_resource type="Script" uid="uid://d0x1ob8ov2t3r" path="res://core/main/main.gd" id="1_main"]
+[ext_resource type="PackedScene" uid="uid://cdedt831j87w3" path="res://core/world/world.tscn" id="2_world"]
+[ext_resource type="PackedScene" uid="uid://ddolr61p1xxij" path="res://core/player/player.tscn" id="3_player"]
+[ext_resource type="Script" uid="uid://b0w8e8c12w6d4" path="res://core/missions/mission_runner.gd" id="4_runner"]
+[ext_resource type="PackedScene" uid="uid://5elkjwddxxs1" path="res://core/missions/mission_marker.tscn" id="5_marker"]
+[ext_resource type="PackedScene" uid="uid://bpou0j37s0ley" path="res://core/ui/hud/hud.tscn" id="6_hud"]
+[ext_resource type="Script" uid="uid://bqkhlbdny5jcd" path="res://core/world/game_clock.gd" id="7_clock"]
+[ext_resource type="Script" uid="uid://byp1m0n6trwa1" path="res://core/progress/play_statistics.gd" id="8_statistics"]
+[ext_resource type="PackedScene" uid="uid://ceh0bmidwkl5x" path="res://core/ui/menu/game_menu.tscn" id="9_menu"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1_main")
+
+[node name="World" parent="." instance=ExtResource("2_world")]
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+
+[node name="MissionRunner" type="Node" parent="."]
+script = ExtResource("4_runner")
+
+[node name="MissionMarker" parent="." instance=ExtResource("5_marker")]
+
+[node name="GameClock" type="Node" parent="."]
+script = ExtResource("7_clock")
+
+[node name="PlayStatistics" type="Node" parent="."]
+script = ExtResource("8_statistics")
+
+[node name="Hud" parent="." instance=ExtResource("6_hud")]
+
+[node name="GameMenu" parent="." instance=ExtResource("9_menu")]

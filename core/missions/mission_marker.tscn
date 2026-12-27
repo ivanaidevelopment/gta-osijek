@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://5elkjwddxxs1"]
+
+[ext_resource type="Script" uid="uid://1hdx2w6xx3b8" path="res://core/missions/mission_marker.gd" id="1_marker"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_beam"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 0.85, 0.1, 0.45)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_beam"]
+material = SubResource("StandardMaterial3D_beam")
+top_radius = 1.0
+bottom_radius = 1.0
+height = 20.0
+
+[node name="MissionMarker" type="MeshInstance3D"]
+visible = false
+layers = 2
+mesh = SubResource("CylinderMesh_beam")
+script = ExtResource("1_marker")

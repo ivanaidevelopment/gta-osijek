@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://bdyfnxtrb7gtn"]
+
+[ext_resource type="Script" uid="uid://bw3jvhecyeuun" path="res://core/ui/map/map_page.gd" id="1_page"]
+[ext_resource type="PackedScene" uid="uid://d3hcaucfh4n1l" path="res://core/ui/map/city_photo.tscn" id="2_photo"]
+[ext_resource type="Script" uid="uid://d36fsxs4vvto1" path="res://core/ui/map/map_symbol.gd" id="3_symbol"]
+
+[node name="MapPage" type="Control"]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+focus_mode = 2
+script = ExtResource("1_page")
+
+[node name="CityPhoto" parent="." instance=ExtResource("2_photo")]
+
+[node name="Zoom" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -84.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = 164.0
+
+[node name="In" type="Button" parent="Zoom"]
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+tooltip_text = "Closer"
+text = "+"
+theme_type_variation = &"SquareButton"
+
+[node name="Out" type="Button" parent="Zoom"]
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+tooltip_text = "Further away"
+text = "–"
+theme_type_variation = &"SquareButton"
+
+[node name="Legend" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Rows" type="HFlowContainer" parent="Legend"]
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="PlayerSymbol" type="Control" parent="Legend/Rows"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("3_symbol")
+
+[node name="PlayerName" type="Label" parent="Legend/Rows"]
+layout_mode = 2
+text = "You"
+
+[node name="MissionSymbol" type="Control" parent="Legend/Rows"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("3_symbol")
+kind = 1
+
+[node name="MissionName" type="Label" parent="Legend/Rows"]
+layout_mode = 2
+text = "Next mission"
+
+[node name="TargetSymbol" type="Control" parent="Legend/Rows"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("3_symbol")
+kind = 2
+
+[node name="TargetName" type="Label" parent="Legend/Rows"]
+layout_mode = 2
+text = "Mission target"
