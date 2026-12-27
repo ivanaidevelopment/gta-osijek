@@ -11,8 +11,8 @@
       "type": "collect",
       "item": "milk",
       "target": [
-        -12,
-        6
+        2,
+        -44
       ],
       "text": {
         "hr": "Uzmi mlijeko",

@@ -1,24 +1,53 @@
 [gd_scene format=3 uid="uid://ddolr61p1xxij"]
 
 [ext_resource type="Script" uid="uid://b2ruj0wot6hb4" path="res://core/player/player.gd" id="1_player"]
-[ext_resource type="Script" uid="uid://ds5sejwlpuhco" path="res://core/player/touch_stick.gd" id="2_touch"]
+[ext_resource type="Script" path="res://core/player/player_look.gd" id="2_look"]
+[ext_resource type="Script" path="res://core/player/follow_camera.gd" id="3_camera"]
+[ext_resource type="PackedScene" path="res://core/player/touch_controls.tscn" id="4_touch"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_body"]
+radius = 0.3
+height = 1.8
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.3
+height = 1.45
+
+[sub_resource type="SeparationRayShape3D" id="SeparationRayShape3D_legs"]
+length = 0.8
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_camera"]
+radius = 0.2
 
 [node name="Player" type="CharacterBody3D"]
 script = ExtResource("1_player")
 
-[node name="Body" type="MeshInstance3D" parent="."]
-mesh = SubResource("CapsuleMesh_body")
-
-[node name="Collision" type="CollisionShape3D" parent="."]
+[node name="Body" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.075, 0)
 shape = SubResource("CapsuleShape3D_body")
 
-[node name="Camera" type="Camera3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.866, 0.5, 0, -0.5, 0.866, 0, 7, 11)
-current = true
+[node name="Legs" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.8, 0)
+shape = SubResource("SeparationRayShape3D_legs")
 
-[node name="TouchStick" type="Node" parent="."]
-script = ExtResource("2_touch")
+[node name="Look" type="Node3D" parent="."]
+script = ExtResource("2_look")
+
+[node name="SimpleBody" type="MeshInstance3D" parent="Look"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("CapsuleMesh_body")
+
+[node name="FollowCamera" type="SpringArm3D" parent="."]
+top_level = true
+shape = SubResource("SphereShape3D_camera")
+spring_length = 4.2
+margin = 0.05
+script = ExtResource("3_camera")
+
+[node name="Camera" type="Camera3D" parent="FollowCamera"]
+current = true
+fov = 70.0
+near = 0.1
+far = 900.0
+
+[node name="TouchControls" parent="." instance=ExtResource("4_touch")]

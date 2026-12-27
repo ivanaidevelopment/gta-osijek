@@ -3,5 +3,6 @@
   "name": "To be named",
   "role": "player",
   "kvart": "jug2",
-  "fictional": true
+  "fictional": true,
+  "scene": "main_character.tscn"
 }

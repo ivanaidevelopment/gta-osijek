@@ -51,6 +51,14 @@ func to_city(kvart_id: String, point: Vector2) -> Vector3:
 	return Vector3(in_city.x, 0.0, in_city.y)
 
 
+## The character people play, or null when there is none.
+func player_character() -> CharacterData:
+	for character: CharacterData in characters.values():
+		if character.is_player():
+			return character
+	return null
+
+
 func character_position(character_id: String) -> Vector3:
 	var character := characters[character_id]
 	return to_city(character.kvart_id, character.position)
