@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://p3fyp47rrmy7"]
+
+[ext_resource type="Script" uid="uid://c0quifibevp8i" path="res://core/ui/menu/stats_page.gd" id="1_page"]
+[ext_resource type="PackedScene" uid="uid://bl4w7cvby2rqy" path="res://core/ui/menu/text_row.tscn" id="2_row"]
+
+[node name="StatsPage" type="VBoxContainer"]
+theme_override_constants/separation = 14
+script = ExtResource("1_page")
+
+[node name="Finished" parent="." instance=ExtResource("2_row")]
+layout_mode = 2
+words = "Game completed"
+
+[node name="Missions" parent="." instance=ExtResource("2_row")]
+layout_mode = 2
+words = "Missions done"
+
+[node name="Failed" parent="." instance=ExtResource("2_row")]
+layout_mode = 2
+words = "Missions failed"
+
+[node name="Money" parent="." instance=ExtResource("2_row")]
+layout_mode = 2
+words = "Money"
+
+[node name="Walked" parent="." instance=ExtResource("2_row")]
+layout_mode = 2
+words = "Walked"
+
+[node name="Played" parent="." instance=ExtResource("2_row")]
+layout_mode = 2
+words = "Time played"

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://hvgxw4bpbc3o"]
+
+[ext_resource type="Script" uid="uid://bffd0ydckklff" path="res://core/ui/map/minimap.gd" id="1_minimap"]
+[ext_resource type="PackedScene" uid="uid://d3hcaucfh4n1l" path="res://core/ui/map/city_photo.tscn" id="2_photo"]
+
+[node name="Minimap" type="Control"]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 200.0
+offset_bottom = 200.0
+mouse_filter = 2
+script = ExtResource("1_minimap")
+
+[node name="CityPhoto" parent="." instance=ExtResource("2_photo")]
+size = Vector2i(512, 512)

@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cmk7hry5av2pc"]
+
+[ext_resource type="Script" uid="uid://cvboy8fkuiccy" path="res://core/ui/menu/option_row.gd" id="1_row"]
+
+[node name="OptionRow" type="Button"]
+custom_minimum_size = Vector2(0, 64)
+alignment = 0
+script = ExtResource("1_row")
+
+[node name="Value" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -16.0
+theme_override_colors/font_color = Color(1, 0.753, 0.384, 1)
+theme_override_font_sizes/font_size = 38
+horizontal_alignment = 2
+vertical_alignment = 1

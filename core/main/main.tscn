@@ -6,6 +6,9 @@
 [ext_resource type="Script" uid="uid://b0w8e8c12w6d4" path="res://core/missions/mission_runner.gd" id="4_runner"]
 [ext_resource type="PackedScene" uid="uid://5elkjwddxxs1" path="res://core/missions/mission_marker.tscn" id="5_marker"]
 [ext_resource type="PackedScene" uid="uid://bpou0j37s0ley" path="res://core/ui/hud/hud.tscn" id="6_hud"]
+[ext_resource type="Script" uid="uid://bqkhlbdny5jcd" path="res://core/world/game_clock.gd" id="7_clock"]
+[ext_resource type="Script" uid="uid://byp1m0n6trwa1" path="res://core/progress/play_statistics.gd" id="8_statistics"]
+[ext_resource type="PackedScene" uid="uid://ceh0bmidwkl5x" path="res://core/ui/menu/game_menu.tscn" id="9_menu"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_main")
@@ -20,4 +23,12 @@ script = ExtResource("4_runner")
 
 [node name="MissionMarker" parent="." instance=ExtResource("5_marker")]
 
+[node name="GameClock" type="Node" parent="."]
+script = ExtResource("7_clock")
+
+[node name="PlayStatistics" type="Node" parent="."]
+script = ExtResource("8_statistics")
+
 [node name="Hud" parent="." instance=ExtResource("6_hud")]
+
+[node name="GameMenu" parent="." instance=ExtResource("9_menu")]

@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://pwnl51hlsm2j"]
+
+[ext_resource type="Script" uid="uid://bo6sg575ah7x6" path="res://core/ui/menu/brief_page.gd" id="1_page"]
+
+[node name="BriefPage" type="ScrollContainer"]
+horizontal_scroll_mode = 0
+script = ExtResource("1_page")
+
+[node name="Text" type="Label" parent="."]
+auto_translate_mode = 2
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/line_spacing = 14
+theme_override_font_sizes/font_size = 32
+autowrap_mode = 3

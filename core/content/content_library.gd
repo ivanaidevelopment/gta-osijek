@@ -51,6 +51,18 @@ func to_city(kvart_id: String, point: Vector2) -> Vector3:
 	return Vector3(in_city.x, 0.0, in_city.y)
 
 
+## The kvart whose middle is closest. Kvarts have no exact borders yet.
+func nearest_kvart(city_position: Vector3) -> KvartData:
+	var nearest: KvartData = null
+	var nearest_distance := INF
+	for kvart: KvartData in kvarts.values():
+		var distance := to_city(kvart.id, Vector2.ZERO).distance_to(city_position)
+		if distance < nearest_distance:
+			nearest = kvart
+			nearest_distance = distance
+	return nearest
+
+
 func character_position(character_id: String) -> Vector3:
 	var character := characters[character_id]
 	return to_city(character.kvart_id, character.position)

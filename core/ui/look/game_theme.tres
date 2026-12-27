@@ -1,0 +1,97 @@
+[gd_resource type="Theme" format=3 uid="uid://2cek1b57hu2q"]
+
+[ext_resource type="FontFile" uid="uid://c4ug0jebffwuu" path="res://core/ui/look/fonts/barlow_condensed_semibold.ttf" id="1_text"]
+[ext_resource type="FontFile" uid="uid://h6k0whqy7d7l" path="res://core/ui/look/fonts/grenze_gotisch.ttf" id="2_gothic"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_chosen"]
+content_margin_left = 16.0
+content_margin_top = 4.0
+content_margin_right = 16.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 0.753, 0.384, 0.14)
+border_width_left = 6
+border_color = Color(1, 0.753, 0.384, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_item"]
+content_margin_left = 16.0
+content_margin_top = 4.0
+content_margin_right = 16.0
+content_margin_bottom = 4.0
+
+[sub_resource type="FontVariation" id="FontVariation_gothic"]
+base_font = ExtResource("2_gothic")
+variation_opentype = {
+2003265652: 700.0
+}
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_box"]
+content_margin_left = 16.0
+content_margin_top = 10.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+bg_color = Color(0.043, 0.027, 0.086, 0.72)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_back"]
+bg_color = Color(0.29, 0.09, 0.1, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.043, 0.027, 0.086, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_fill"]
+bg_color = Color(0.847, 0.333, 0.247, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.043, 0.027, 0.086, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_none"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_square_chosen"]
+bg_color = Color(1, 0.753, 0.384, 0.14)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.753, 0.384, 1)
+
+[resource]
+default_font = ExtResource("1_text")
+default_font_size = 28
+Button/colors/font_color = Color(0.953, 0.89, 0.765, 1)
+Button/colors/font_focus_color = Color(1, 0.753, 0.384, 1)
+Button/colors/font_hover_color = Color(1, 0.753, 0.384, 1)
+Button/colors/font_hover_pressed_color = Color(1, 0.753, 0.384, 1)
+Button/colors/font_outline_color = Color(0.043, 0.027, 0.086, 1)
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/constants/outline_size = 8
+Button/font_sizes/font_size = 38
+Button/styles/focus = SubResource("StyleBoxFlat_chosen")
+Button/styles/hover = SubResource("StyleBoxEmpty_item")
+Button/styles/normal = SubResource("StyleBoxEmpty_item")
+Button/styles/pressed = SubResource("StyleBoxEmpty_item")
+Heading/base_type = &"Label"
+Heading/colors/font_color = Color(1, 0.753, 0.384, 1)
+Heading/constants/outline_size = 14
+Heading/font_sizes/font_size = 84
+Heading/fonts/font = SubResource("FontVariation_gothic")
+HudNumber/base_type = &"Label"
+HudNumber/constants/outline_size = 12
+HudNumber/font_sizes/font_size = 44
+HudNumber/fonts/font = SubResource("FontVariation_gothic")
+Label/colors/font_color = Color(0.953, 0.89, 0.765, 1)
+Label/colors/font_outline_color = Color(0.043, 0.027, 0.086, 1)
+Label/constants/outline_size = 6
+Logo/base_type = &"Heading"
+Logo/font_sizes/font_size = 150
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_box")
+ProgressBar/styles/background = SubResource("StyleBoxFlat_bar_back")
+ProgressBar/styles/fill = SubResource("StyleBoxFlat_bar_fill")
+ScrollContainer/styles/focus = SubResource("StyleBoxEmpty_none")
+SquareButton/base_type = &"Button"
+SquareButton/styles/focus = SubResource("StyleBoxFlat_square_chosen")
+SquareButton/styles/hover = SubResource("StyleBoxFlat_box")
+SquareButton/styles/normal = SubResource("StyleBoxFlat_box")
+SquareButton/styles/pressed = SubResource("StyleBoxFlat_box")

@@ -16,6 +16,7 @@ func _initialize() -> void:
 	_game = MAIN_SCENE.instantiate()
 	root.add_child(_game)
 	await _settle()
+	_game.play()
 	for mission: MissionData in _game.library.missions.values():
 		await _play(mission)
 	for character: CharacterData in _game.library.characters.values():

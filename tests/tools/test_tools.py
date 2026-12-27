@@ -158,6 +158,11 @@ class CheckStructure(unittest.TestCase):
         self.assertEqual("", self.problems("core/ui/phone_screen.gd", "var mission: MissionData", "PhoneScreen"))
         self.assertEqual("", self.problems("core/ui/phone_screen.gd", "# see World and get_parent()", "PhoneScreen"))
 
+    def test_scenes_and_resources_need_a_uid(self):
+        for kind, file in (("gd_scene", "core/ui/phone.tscn"), ("gd_resource type=\"Theme\"", "core/ui/phone.tres")):
+            self.assertEqual("", self.problems(file, f'[{kind} format=3 uid="uid://a"]', None))
+            self.assertIn("has no uid", self.problems(file, f"[{kind} format=3]", None))
+
     def test_messy_scripts_are_caught(self):
         for file, body, name, expected in (
             ("core/ui/phone.gd", "var world: World", "Phone", "must not use core/world/"),

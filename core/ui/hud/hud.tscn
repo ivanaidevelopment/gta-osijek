@@ -2,49 +2,138 @@
 
 [ext_resource type="Script" uid="uid://d1ad1vf221cvd" path="res://core/ui/hud/hud.gd" id="1_hud"]
 [ext_resource type="Script" uid="uid://bnijw56k7pw8o" path="res://core/ui/hud/subtitles.gd" id="2_subtitles"]
+[ext_resource type="Script" uid="uid://c1m2i4nb38ekh" path="res://core/ui/hud/fading_label.gd" id="3_fading"]
+[ext_resource type="Script" uid="uid://p8v66k1u3t2u" path="res://core/ui/hud/kvart_name.gd" id="4_kvart"]
+[ext_resource type="PackedScene" uid="uid://hvgxw4bpbc3o" path="res://core/ui/map/minimap.tscn" id="5_minimap"]
 
 [node name="Hud" type="CanvasLayer"]
 script = ExtResource("1_hud")
 
-[node name="Title" type="Label" parent="."]
-auto_translate_mode = 2
+[node name="PauseButton" type="Button" parent="."]
 offset_left = 16.0
-offset_top = 12.0
-theme_override_font_sizes/font_size = 22
+offset_top = 16.0
+offset_right = 88.0
+offset_bottom = 88.0
+focus_mode = 0
+theme_type_variation = &"SquareButton"
+tooltip_text = "Pause"
+text = "II"
 
-[node name="Task" type="Label" parent="."]
-auto_translate_mode = 2
-anchor_right = 1.0
-offset_left = 16.0
-offset_top = 44.0
-offset_right = -16.0
-autowrap_mode = 3
-
-[node name="ArrowPlace" type="Control" parent="."]
-layout_mode = 3
-anchor_left = 0.5
-anchor_right = 0.5
-offset_top = 130.0
-offset_bottom = 130.0
+[node name="TaskBox" type="PanelContainer" parent="."]
+offset_left = 100.0
+offset_top = 16.0
+offset_right = 460.0
+offset_bottom = 88.0
 mouse_filter = 2
 
-[node name="Arrow" type="Polygon2D" parent="ArrowPlace"]
-visible = false
-color = Color(1, 0.85, 0.1, 1)
-polygon = PackedVector2Array(0, -18, 13, 14, 0, 6, -13, 14)
+[node name="Rows" type="VBoxContainer" parent="TaskBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
 
-[node name="Subtitles" type="Label" parent="."]
+[node name="Title" type="Label" parent="TaskBox/Rows"]
 auto_translate_mode = 2
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.753, 0.384, 1)
+autowrap_mode = 3
+
+[node name="Task" type="Label" parent="TaskBox/Rows"]
+auto_translate_mode = 2
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Numbers" type="VBoxContainer" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -236.0
+offset_top = 8.0
+offset_right = -20.0
+offset_bottom = 150.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Clock" type="Label" parent="Numbers"]
+auto_translate_mode = 2
+layout_mode = 2
+theme_type_variation = &"HudNumber"
+horizontal_alignment = 2
+
+[node name="Health" type="ProgressBar" parent="Numbers"]
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+mouse_filter = 2
+value = 100.0
+show_percentage = false
+
+[node name="Money" type="Label" parent="Numbers"]
+auto_translate_mode = 2
+layout_mode = 2
+theme_type_variation = &"HudNumber"
+theme_override_colors/font_color = Color(0.373, 0.761, 0.788, 1)
+horizontal_alignment = 2
+
+[node name="Minimap" parent="." instance=ExtResource("5_minimap")]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -220.0
+offset_right = 220.0
+offset_bottom = -20.0
+grow_vertical = 0
+
+[node name="KvartName" type="Label" parent="."]
+modulate = Color(1, 1, 1, 0)
+auto_translate_mode = 2
+anchors_preset = 3
+anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -480.0
+offset_top = -430.0
+offset_right = -24.0
+offset_bottom = -350.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_type_variation = &"Heading"
+theme_override_font_sizes/font_size = 60
+horizontal_alignment = 2
+script = ExtResource("4_kvart")
+
+[node name="Announcement" type="Label" parent="."]
+modulate = Color(1, 1, 1, 0)
+auto_translate_mode = 2
+anchors_preset = 10
+anchor_top = 0.3
+anchor_right = 1.0
+anchor_bottom = 0.3
 offset_left = 16.0
-offset_top = -150.0
 offset_right = -16.0
-offset_bottom = -70.0
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 20
+theme_type_variation = &"Heading"
+horizontal_alignment = 1
+autowrap_mode = 3
+script = ExtResource("3_fading")
+
+[node name="Subtitles" type="Label" parent="."]
+auto_translate_mode = 2
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -340.0
+offset_top = -330.0
+offset_right = 340.0
+offset_bottom = -236.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 32
 horizontal_alignment = 1
 vertical_alignment = 2
 autowrap_mode = 3

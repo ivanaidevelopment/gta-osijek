@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://c3npy0ao2cvfn"]
+
+[ext_resource type="Script" uid="uid://b2832uoff8oa3" path="res://core/ui/menu/options_page.gd" id="1_page"]
+[ext_resource type="PackedScene" uid="uid://cmk7hry5av2pc" path="res://core/ui/menu/option_row.tscn" id="2_row"]
+
+[node name="OptionsPage" type="VBoxContainer"]
+script = ExtResource("1_page")
+
+[node name="Language" parent="." instance=ExtResource("2_row")]
+layout_mode = 2
+text = "Language"
+
+[node name="Minimap" parent="." instance=ExtResource("2_row")]
+layout_mode = 2
+text = "Minimap"
+
+[node name="PictureDetail" parent="." instance=ExtResource("2_row")]
+layout_mode = 2
+text = "Picture detail"
+
+[node name="FullScreen" parent="." instance=ExtResource("2_row")]
+layout_mode = 2
+text = "Full screen"

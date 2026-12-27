@@ -17,3 +17,133 @@ msgstr "Prekasno! Vrati se i pokušaj ponovno."
 
 msgid "Mission complete! +{money} €"
 msgstr "Misija gotova! +{money} €"
+
+msgid "Mission failed"
+msgstr "Misija neuspjela"
+
+msgctxt "north"
+msgid "N"
+msgstr "S"
+
+msgid "Osijek"
+msgstr "Osijek"
+
+msgid "Start game"
+msgstr "Započni igru"
+
+msgid "Options"
+msgstr "Postavke"
+
+msgid "Controls"
+msgstr "Kontrole"
+
+msgid "Make something with AI"
+msgstr "Napravi nešto s AI-jem"
+
+msgid "Requests"
+msgstr "Zahtjevi"
+
+msgid "Pause"
+msgstr "Pauza"
+
+msgid "Resume"
+msgstr "Nastavi"
+
+msgid "Map"
+msgstr "Karta"
+
+msgid "Brief"
+msgstr "Razgovori"
+
+msgid "Stats"
+msgstr "Statistika"
+
+msgid "Main menu"
+msgstr "Glavni izbornik"
+
+msgid "Go to the main menu"
+msgstr "Idi na glavni izbornik"
+
+msgid "The game can't save yet. If you go to the main menu, you start again from the beginning."
+msgstr "Igra se još ne može spremiti. Ako odeš na glavni izbornik, krećeš ispočetka."
+
+msgid "Back"
+msgstr "Natrag"
+
+msgid "Closer"
+msgstr "Bliže"
+
+msgid "Further away"
+msgstr "Dalje"
+
+msgid "You"
+msgstr "Ti"
+
+msgid "Next mission"
+msgstr "Sljedeća misija"
+
+msgid "Mission target"
+msgstr "Cilj misije"
+
+msgid "Nobody has told you anything yet."
+msgstr "Još ti nitko ništa nije rekao."
+
+msgid "Game completed"
+msgstr "Prijeđeno igre"
+
+msgid "Missions done"
+msgstr "Gotove misije"
+
+msgid "Missions failed"
+msgstr "Neuspjele misije"
+
+msgid "Money"
+msgstr "Novac"
+
+msgid "Walked"
+msgstr "Prehodano"
+
+msgid "Time played"
+msgstr "Vrijeme igranja"
+
+msgid "Language"
+msgstr "Jezik"
+
+msgid "Minimap"
+msgstr "Mala karta"
+
+msgid "Picture detail"
+msgstr "Kvaliteta slike"
+
+msgid "Full screen"
+msgstr "Cijeli zaslon"
+
+msgid "Off"
+msgstr "Isključeno"
+
+msgid "On"
+msgstr "Uključeno"
+
+msgid "Low"
+msgstr "Niska"
+
+msgid "Medium"
+msgstr "Srednja"
+
+msgid "High"
+msgstr "Visoka"
+
+msgid "On a phone, drag your thumb over the screen to walk."
+msgstr "Na mobitelu vuci palac po zaslonu za hodanje."
+
+msgid "Move Left"
+msgstr "Lijevo"
+
+msgid "Move Right"
+msgstr "Desno"
+
+msgid "Move Forward"
+msgstr "Naprijed"
+
+msgid "Move Back"
+msgstr "Natrag"
