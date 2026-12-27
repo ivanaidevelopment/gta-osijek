@@ -1,0 +1,16 @@
+{
+  "id": "jug2.bus-stop",
+  "name": {"hr": "Autobusna stanica", "en": "Bus stop"},
+  "kvart": "jug2",
+  "position": [-6, -12],
+  "turn": 0,
+  "parts": [
+    {"shape": "box", "size": [6, 0.15, 2.5], "at": [0, 0, 0], "color": "#9a9a9a", "solid": false},
+    {"shape": "box", "size": [5, 2.4, 0.1], "at": [0, 0.15, -1], "color": "#7fb2c9"},
+    {"shape": "box", "size": [5.4, 0.15, 2], "at": [0, 2.55, -0.2], "color": "#2f5d46"},
+    {"shape": "box", "size": [3, 0.45, 0.5], "at": [0, 0.15, -0.6], "color": "#8a5a34"},
+    {"shape": "cylinder", "size": [0.12, 3, 0.12], "at": [3.6, 0, 0.6], "color": "#dddddd"},
+    {"shape": "sign", "text": "BUS", "size": [1, 0.6, 0.1], "at": [3.6, 3.05, 0.7], "color": "#ffd21a"}
+  ],
+  "authors": ["ivanaidevelopment"]
+}

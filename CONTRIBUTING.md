@@ -3,8 +3,8 @@
 You can write in Croatian or English.
 
 1. **Say what you want to make.** Open an issue with "I want to make something" and wait for a yes, so two people do not build the same thing.
-2. **Copy an example.** `missions/jug2/first-coffee/` for a mission, `characters/barista/` for a character, `city/jug2/` for a kvart.
-3. **Check it.** Run `python3 tools/check_content.py`. It says what is wrong and in which file.
+2. **Copy an example.** `missions/jug2/first-coffee/` for a mission, `characters/barista/` for a character, `places/jug2/bus-stop/` for a place.
+3. **Check it.** Run `tools/game.sh test` on Linux, or `python3 tools/check_content.py` elsewhere. It says what is wrong and in which file.
 4. **Open a pull request.** Within a few minutes a review card appears with a link where anyone can play your version in the browser.
 5. **Ivan plays it and approves**, or asks for a change.
 
@@ -56,6 +56,22 @@ There are no cars yet, so there are no driving missions yet.
 ## A character
 
 `position` is `[x, z]` inside the character's kvart. Until there is a 3D model, `color` (like `#8c5a3c`) gives the placeholder its colour. To use a model, put a `.tscn` in the same folder and name it in `scene`.
+
+## A place
+
+A building, kiosk, park or anything else that stands in a kvart. The folder `places/retfala/park/` has the `id` `retfala.park`.
+
+`position` is the middle of the place, `[x, z]` inside the kvart. `turn` rotates it in degrees. `parts` are 1 to 60 simple shapes:
+
+| Field | Meaning |
+| --- | --- |
+| `shape` | `box`, `roof`, `cylinder`, `cone`, `ball` or `sign` |
+| `size` | `[width, height, depth]` in metres. Round shapes use the width for both directions |
+| `at` | `[x, height of the bottom, z]` from the middle of the place |
+| `color` | Like `#8c5a3c` |
+| `turn` | Optional, degrees |
+| `solid` | Optional, `false` lets the player walk through |
+| `text` | Only for a `sign` |
 
 ## A kvart
 

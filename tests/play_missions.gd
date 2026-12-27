@@ -40,6 +40,10 @@ func _initialize() -> void:
 			runner.active = {}
 		else:
 			print("Played ", id)
+	for id in game.characters:
+		if game.characters[id]["role"] != "player":
+			var stands: Dictionary = game.characters[id]
+			_check_spot(game, game.place(stands["kvart"], stands["position"]), "character " + id)
 	for problem in problems:
 		printerr("MISSION PROBLEM ", problem)
 	if problems.is_empty():

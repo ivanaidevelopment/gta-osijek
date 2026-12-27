@@ -5,6 +5,7 @@ extends Node3D
 var kvarts := {}
 var missions := {}
 var characters := {}
+var places := {}
 var language := "hr" if OS.get_locale_language() in ["hr", "bs", "sr"] else "en"
 
 
@@ -12,16 +13,21 @@ func _ready() -> void:
 	kvarts = Content.load_all("city")
 	missions = Content.load_all("missions")
 	characters = Content.load_all("characters")
+	places = Content.load_all("places")
 	for kvart in kvarts.values():
 		if kvart["scene"] != "":
 			_place(kvart["folder"].path_join(kvart["scene"]), kvart["id"], place(kvart["id"], [0, 0]))
+	for spot in places.values():
+		var node := PlaceBuilder.build(spot)
+		node.position = place(spot["kvart"], spot["position"])
+		add_child(node)
 	for character in characters.values():
 		if character["role"] != "player":
 			_add_character(character)
 	$Missions.start(self)
 	_go_to_linked_mission()
-	print("CONTENT_OK kvarts=%d missions=%d characters=%d" % [
-		kvarts.size(), missions.size(), characters.size()])
+	print("CONTENT_OK kvarts=%d places=%d missions=%d characters=%d" % [
+		kvarts.size(), places.size(), missions.size(), characters.size()])
 
 
 ## Turns a point inside a kvart into a point in the whole city.

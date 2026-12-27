@@ -15,8 +15,19 @@ Follow the matching guide. Claude loads these by itself. With another AI, read t
 | A mission | `.claude/skills/new-mission/SKILL.md` |
 | A character | `.claude/skills/new-character/SKILL.md` |
 | A place in a kvart | `.claude/skills/new-place/SKILL.md` |
+| To begin an empty kvart | `.claude/skills/start-kvart/SKILL.md` |
 | To fix a mistake | `.claude/skills/fix-something/SKILL.md` |
 | To send it for approval | `.claude/skills/send-to-ivan/SKILL.md` |
+| To change the core game (Ivan only) | `.claude/skills/core-feature/SKILL.md` |
+| To review what others sent (for Ivan) | `.claude/skills/review-changes/SKILL.md` |
+
+## See and test the game
+
+`tools/game.sh` works on Linux without the Godot editor and downloads Godot the first time:
+
+- `tools/game.sh test` runs every check and plays every mission. It must end with `ALL GOOD`.
+- `tools/game.sh map jug2` prints a map of a kvart. Add `x z` to look around another point.
+- `tools/game.sh picture jug2 -6 -12` saves two pictures of a point. Open them and look.
 
 ## Stay in scope
 
@@ -24,8 +35,8 @@ Follow the matching guide. Claude loads these by itself. With another AI, read t
 - Work only in its folder:
   - `missions/<kvart>/<mission>/`
   - `characters/<character>/`
-  - `city/<kvart>/`
-- Do not change `core/`, `tools/`, `tests/`, `web/`, `.github/`, `.claude/` or this file unless the user says there is an agreed issue for it. If the task seems to need that, stop and tell the user.
+  - `places/<kvart>/<place>/`
+- Do not change `city/`, `core/`, `tools/`, `tests/`, `web/`, `.github/`, `.claude/` or this file unless the user says there is an agreed issue for it. If the task seems to need that, stop and tell the user.
 - Do not reformat, rename or tidy up files the task does not need.
 
 ## Technical rules
@@ -43,7 +54,7 @@ Follow the matching guide. Claude loads these by itself. With another AI, read t
 - Do not copy or imitate names, characters, art, music or text from GTA or any other commercial game.
 - No real people. Invent the names of characters, shops and companies.
 - Never invent a source or licence for `CREDITS.md`. If you do not know where something comes from, leave it out and tell the user.
-- Mission titles need Croatian and English.
+- Everything the player reads needs natural Croatian and English.
 
 ## Secrets
 
@@ -51,7 +62,7 @@ Never put passwords, API keys, tokens or personal data in the project. The game 
 
 ## Before you say it is done
 
-1. Run `python3 tools/check_content.py` and `python3 tests/test_tools.py`.
-2. If Godot is installed, run `godot --headless --import`, then `godot --headless --quit-after 120` (look for `CONTENT_OK` and no errors) and `godot --headless --script tests/play_missions.gd` (look for `MISSIONS_OK`).
+1. Run `tools/game.sh test` until it ends with `ALL GOOD`. Where it can't run, run `python3 tools/check_content.py` and `python3 tests/test_tools.py`, and say that the rest was not tested.
+2. If something looks different, look at it with `tools/game.sh picture`.
 3. Tell the user what you could not test, and ask them to play it.
 4. Fill in the pull request template truthfully. Tick a box only after the user has confirmed it.

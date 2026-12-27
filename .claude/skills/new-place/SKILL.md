@@ -1,16 +1,36 @@
 ---
 name: new-place
-description: Add a place to a kvart in the Osijek game, such as a building, kiosk, park, playground or tram stop. Also for starting an empty kvart ("dodaj zgradu", "build a park").
+description: Add a place to a kvart in the Osijek game, such as a building, bakery, kiosk, park, playground, bench, fountain or tram stop, in Croatian or English ("dodaj zgradu", "napravi park", "build a school").
 ---
 
-# New place in a kvart
+# New place
 
-The person may not know Git or code. Talk about the game, never about files or Git. Use their language.
+The person describes a place. You do everything else. Talk about the game, not about files, code or Git, and use their language.
 
-1. **Understand the idea.** You need: the kvart, what the place is, and roughly where it is. Ask at most 3 short questions and offer suggestions.
-2. **Look at what is there.** Read `city/<kvart>/kvart.json` and its scene. If `scene` is empty, the kvart has not been started: make `city/<kvart>/<kvart>.tscn` with only this place and name it in `scene`. Leave `status`, `maintainer` and `origin` as they are.
-3. **Build it** from simple shapes in the kvart's scene, as `city/jug2/jug2.tscn` does. One unit is one metre. Everything solid needs a collision shape. Do not move or remove what others made.
-4. **Do not use** real company names or logos, and do not copy from Google Maps or Street View. OpenStreetMap is fine if you add it to `CREDITS.md`.
-5. **Test it** as described in `AGENTS.md`. The mission test also shows if the new place blocks a mission.
-6. **Describe the place** and how to find it, and ask if they want changes.
-7. When they are happy, use the `send-to-ivan` skill.
+## 1. Understand it
+
+You need the kvart, what it is, and roughly where. Ask at most 2 questions in one message, each with your own suggestion. If they don't care where, choose a good spot yourself.
+
+## 2. Find room
+
+Run `tools/game.sh map <kvart>`, or `tools/game.sh map <kvart> <x> <z>` to look somewhere else. Leave at least 4 metres of free ground around the place, and don't cover characters or mission targets.
+
+## 3. Build it
+
+Write `places/<kvart>/<short-name>/place.json`. The format is under "A place" in `CONTRIBUTING.md`. Read `reference/building.md` in this skill's folder for real sizes and recipes. `places/jug2/bus-stop/place.json` is an example.
+
+Aim for 5 to 25 parts. People should recognise it from 20 metres away by its shape and 2 or 3 colours.
+
+- Invent the names on signs. No real companies or logos.
+- Don't copy from Google Maps or Street View. OpenStreetMap is fine if you add it to `CREDITS.md`.
+- Don't change places that are already there.
+
+## 4. Look at it
+
+1. Run `tools/game.sh test` until it ends with `ALL GOOD`. It also finds places that block a mission.
+2. Run `tools/game.sh picture <kvart> <x> <z>` with the position of the place, and open both pictures. Check that nothing floats, sinks or sticks out, that the front faces the player, and that it looks like what they asked for. Fix it and look again.
+3. If pictures don't work on this computer, check the numbers once more: the bottom of each part is the `at` height, and parts that touch must share an edge.
+
+## 5. Show it
+
+Show the person the picture if you can. Say in 2 lines what it is and where to find it. Change it until they are happy, then use the `send-to-ivan` skill.

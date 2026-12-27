@@ -8,7 +8,7 @@ import json
 import re
 import sys
 
-AREAS = {"city": "City", "missions": "Mission", "characters": "Character", "core": "Core game"}
+AREAS = {"city": "City", "missions": "Mission", "places": "Place", "characters": "Character", "core": "Core game"}
 MAX_SHOWN = 15
 RISKS = {"low": "🟢 Low risk", "medium": "🟡 Look before approving", "high": "🔴 Don't approve yet"}
 AI_FILES = re.compile(r"(^|/)(AGENTS|CLAUDE|GEMINI)[^/]*\.md$|(^|/)\.(claude|cursor|gemini|codex)/|(^|/)(\.cursorrules|\.mcp\.json|copilot-instructions\.md)$", re.I)
@@ -18,8 +18,8 @@ def classify(path):
     parts = path.split("/")
     if parts[0] == "city" and len(parts) > 2:
         return "City", parts[1]
-    if parts[0] == "missions" and len(parts) > 3:
-        return "Mission", f"{parts[1]} / {parts[2]}"
+    if parts[0] in ("missions", "places") and len(parts) > 3:
+        return AREAS[parts[0]], f"{parts[1]} / {parts[2]}"
     if parts[0] == "characters" and len(parts) > 2:
         return "Character", parts[1]
     if path == "CREDITS.md":
@@ -40,7 +40,7 @@ def start_link(files):
         if item["status"] != "removed" and all(re.fullmatch(r"[a-z0-9-]+", part) for part in parts[1:-1]):
             if parts[0] == "missions" and len(parts) == 4:
                 missions.add(f"{parts[1]}.{parts[2]}")
-            elif parts[0] == "city" and len(parts) == 3:
+            elif (parts[0], len(parts)) in (("city", 3), ("places", 4)):
                 kvarts.add(parts[1])
     if len(missions) == 1:
         return f"mission={missions.pop()}"
@@ -64,10 +64,12 @@ def find_problems(files, touched, passed, by_owner):
         look.append("Changes instructions for AI tools. Read them, because they steer everyone's AI.")
     if any(f["filename"].endswith((".gd", ".gdshader", ".cs")) for f in files) and "Core game" not in areas:
         look.append("Contains code, not only content. Review the code.")
-    if areas.count("Mission") > 1 or areas.count("City") > 1 or ("City" in areas and "Mission" in areas):
+    if "City" in areas:
+        look.append("Changes the ground map or details of a kvart, which others build on.")
+    if areas.count("Mission") > 1 or areas.count("Place") > 3 or areas.count("City") > 1 or len({"City", "Place", "Mission"} & set(areas)) > 1:
         look.append("Does more than one thing. Consider asking for separate pull requests.")
-    if any(f["status"] != "added" and f["filename"].startswith(("missions/", "characters/")) for f in files):
-        look.append("Changes a mission or character that was already in the game.")
+    if any(f["status"] != "added" and f["filename"].startswith(("missions/", "places/", "characters/")) for f in files):
+        look.append("Changes a mission, place or character that was already in the game.")
     removed = sum(f["status"] == "removed" for f in files)
     if removed:
         look.append(f"Deletes {removed} file(s).")

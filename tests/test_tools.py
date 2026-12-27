@@ -15,7 +15,7 @@ class CheckContent(unittest.TestCase):
     def setUp(self):
         self.root = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, self.root)
-        for area in ("city", "missions", "characters"):
+        for area in ("city", "places", "missions", "characters"):
             shutil.copytree(ROOT / area, self.root / area)
 
     def errors_after(self, file, **changes):
@@ -54,6 +54,20 @@ class CheckContent(unittest.TestCase):
         self.assertIn("color must", self.errors_after(file, position=[1, 1], color="red"))
         self.assertIn("same folder", self.errors_after(file, color="#ffffff", scene="../x.tscn"))
 
+    def test_place_details(self):
+        file = "places/jug2/bus-stop/place.json"
+        good = {"shape": "box", "size": [1, 1, 1], "at": [0, 0, 0], "color": "#ffffff"}
+        self.assertEqual("", self.errors_after(file, parts=[good]))
+        for change, problem in (
+            ({"shape": "car"}, "shape must"),
+            ({"size": [1, 0, 1]}, "size must"),
+            ({"at": [0, 0]}, "at must"),
+            ({"color": "red"}, "color must"),
+            ({"shape": "sign"}, "a sign needs text"),
+        ):
+            self.assertIn(problem, self.errors_after(file, parts=[{**good, **change}]))
+        self.assertIn("1 to 60 parts", self.errors_after(file, parts=[good] * 61))
+
     def test_real_people_and_missing_scene(self):
         self.assertIn("fictional", self.errors_after("characters/barista/character.json", fictional=False))
         self.assertIn("does not exist", self.errors_after("city/jug2/kvart.json", scene="no.tscn"))
@@ -85,6 +99,11 @@ class PrReport(unittest.TestCase):
 
     def test_play_link_for_a_kvart(self):
         self.assertIn("?kvart=jug2\n", report([changed("city/jug2/jug2.tscn", "modified")], "success", "https://x/"))
+
+    def test_new_place_is_low_risk(self):
+        file = changed("places/retfala/park/place.json")
+        self.assertEqual("low", self.risk(file))
+        self.assertIn("?kvart=retfala\n", report([file], "success", "https://x/"))
 
     def test_failed_checks_are_high_risk_without_play_link(self):
         text = report([changed("city/jug2/kvart.json")], "failure", "https://x")
