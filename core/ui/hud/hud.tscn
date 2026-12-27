@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bpou0j37s0ley"]
 
-[ext_resource type="Script" uid="uid://d1ad1vf221cvd" path="res://core/ui/hud.gd" id="1_hud"]
-[ext_resource type="Script" uid="uid://bnijw56k7pw8o" path="res://core/ui/subtitles.gd" id="2_subtitles"]
+[ext_resource type="Script" uid="uid://d1ad1vf221cvd" path="res://core/ui/hud/hud.gd" id="1_hud"]
+[ext_resource type="Script" uid="uid://bnijw56k7pw8o" path="res://core/ui/hud/subtitles.gd" id="2_subtitles"]
 
 [node name="Hud" type="CanvasLayer"]
 script = ExtResource("1_hud")

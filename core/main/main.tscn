@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://ddolr61p1xxij" path="res://core/player/player.tscn" id="3_player"]
 [ext_resource type="Script" uid="uid://b0w8e8c12w6d4" path="res://core/missions/mission_runner.gd" id="4_runner"]
 [ext_resource type="PackedScene" uid="uid://5elkjwddxxs1" path="res://core/missions/mission_marker.tscn" id="5_marker"]
-[ext_resource type="PackedScene" uid="uid://bpou0j37s0ley" path="res://core/ui/hud.tscn" id="6_hud"]
+[ext_resource type="PackedScene" uid="uid://bpou0j37s0ley" path="res://core/ui/hud/hud.tscn" id="6_hud"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_main")
