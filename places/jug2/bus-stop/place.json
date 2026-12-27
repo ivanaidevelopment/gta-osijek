@@ -2,7 +2,7 @@
   "id": "jug2.bus-stop",
   "name": {"hr": "Autobusna stanica", "en": "Bus stop"},
   "kvart": "jug2",
-  "position": [-6, -12],
+  "position": [14, 1.5],
   "turn": 0,
   "parts": [
     {"shape": "box", "size": [6, 0.15, 2.5], "at": [0, 0, 0], "color": "#9a9a9a", "solid": false},

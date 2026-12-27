@@ -9,7 +9,7 @@
 
 ## Distances and times
 
-The player walks 6 metres per second.
+The player runs 6 metres per second, and can sprint faster.
 
 | Way between points | Without a limit | Fair limit |
 | --- | --- | --- |

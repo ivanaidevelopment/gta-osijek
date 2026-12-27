@@ -20,10 +20,18 @@ func _ready() -> void:
 	GameLanguage.apply_device_language()
 	library = ContentLibrary.load_from_project()
 	world.build(library)
+	_dress_player()
 	_connect_parts()
 	_follow_play_link()
 	mission_runner.start(library, progress, player)
 	print("CONTENT_OK kvarts=%d places=%d missions=%d characters=%d" % _content_counts())
+
+
+func _dress_player() -> void:
+	var character := library.player_character()
+	if character != null and character.scene_path != "":
+		var model: PackedScene = load(character.scene_path)
+		player.wear(model)
 
 
 func _connect_parts() -> void:
