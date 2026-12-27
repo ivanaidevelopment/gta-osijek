@@ -25,6 +25,14 @@ If the card says a change edits instructions for AI tools, read that file. It st
 
 Close a pull request without a long review if it does many things at once or the author cannot explain it. Ask for a smaller one.
 
-## Hand over a kvart
+## Give someone a role
 
-After a few good pull requests, give the person write access, set `maintainer` and `status` in the kvart's `kvart.json`, and add their line in `.github/CODEOWNERS`.
+A role lets one person approve missions and places in one kvart. Everything else stays with you.
+
+1. Turn on the ruleset above first. Without it, a person with access could merge anything.
+2. Open [Who makes the game](https://ivanaidevelopment.github.io/gta-osijek/contributors.html), choose the person and the kvart, and tap **Give role**. Claude prepares the change for you to merge. You can also just write to Claude: "give marko Retfala".
+3. Invite the person under [access](https://github.com/ivanaidevelopment/gta-osijek/settings/access). Only you can do this.
+
+Everyone can see that page, because GitHub shows the same names publicly. Only you can change a role.
+
+To put a person's name on a kvart, set `maintainer` and `status` in its `kvart.json`.

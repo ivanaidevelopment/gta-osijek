@@ -191,11 +191,26 @@ class CheckStructure(unittest.TestCase):
             self.assertIn(expected, "\n".join(check_structure.settings_problems(changed_settings)))
 
 
+class Roles(unittest.TestCase):
+    def test_roles_are_for_one_kvart_and_keep_the_owner(self):
+        lines = (ROOT / ".github/CODEOWNERS").read_text(encoding="utf-8").splitlines()
+        rules = [line.split() for line in lines if line.strip() and not line.startswith("#")]
+        self.assertEqual(["*", "@ivanaidevelopment"], rules[0])
+        kvarts = {path.name for path in (ROOT / "city").iterdir()}
+        for path, *owners in rules[1:]:
+            area, kvart = path.strip("/").split("/")
+            self.assertIn(area, ("missions", "places"))
+            self.assertIn(kvart, kvarts)
+            self.assertEqual("@ivanaidevelopment", owners[0])
+        self.assertEqual(len(rules), len({rule[0] for rule in rules}), "a folder is listed twice")
+
+
 class Website(unittest.TestCase):
     def test_every_kvart_can_be_chosen(self):
-        page = (ROOT / "web/ai.js").read_text(encoding="utf-8")
+        page = (ROOT / "web/project.js").read_text(encoding="utf-8")
         for file in (ROOT / "city").glob("*/kvart.json"):
-            self.assertIn(f'"{json.loads(file.read_text(encoding="utf-8"))["name"]}"', page)
+            kvart = json.loads(file.read_text(encoding="utf-8"))
+            self.assertRegex(page, rf'"?{kvart["id"]}"?: "{kvart["name"]}"')
 
 
 if __name__ == "__main__":
