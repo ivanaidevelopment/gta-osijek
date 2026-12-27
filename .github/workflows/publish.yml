@@ -70,7 +70,8 @@ jobs:
         run: |
           gh api --paginate --slurp "repos/$REPO/pulls/$NUMBER/files?per_page=100" > /tmp/files.json
           url="https://${REPO%%/*}.github.io/${REPO#*/}/pr-$NUMBER/"
-          python3 tools/pr_report.py /tmp/files.json "$RESULT" "$url" > /tmp/card.md
+          author=$(gh api "repos/$REPO/pulls/$NUMBER" --jq .user.login)
+          python3 tools/pr_report.py /tmp/files.json "$RESULT" "$url" "$author" "${REPO%%/*}" > /tmp/card.md
           old=$(gh api --paginate "repos/$REPO/issues/$NUMBER/comments?per_page=100" --jq \
             '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- review-card -->"))) | .id' | head -1)
           if [ -n "$old" ]; then

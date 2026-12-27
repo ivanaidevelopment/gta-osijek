@@ -3,6 +3,10 @@
 A free, open source open-world game set in Osijek, built kvart by kvart.
 It is an original game: it is not connected to Rockstar Games or Take-Two.
 
+[![Napravi nešto s AI-jem / Make something with AI](web/ai-button.svg)](https://ivanaidevelopment.github.io/gta-osijek/ai.html)
+
+**[Play the game](https://ivanaidevelopment.github.io/gta-osijek/)** · **[See what is waiting for approval](https://ivanaidevelopment.github.io/gta-osijek/requests.html)**
+
 **Pick a part:**
 
 | Part | Folder | You need |

@@ -8,6 +8,8 @@ You can write in Croatian or English.
 4. **Open a pull request.** Within a few minutes a review card appears with a link where anyone can play your version in the browser.
 5. **Ivan plays it and approves**, or asks for a change.
 
+The easy way is to let an AI do steps 2 to 4: [make something with AI](https://ivanaidevelopment.github.io/gta-osijek/ai.html).
+
 ## Rules
 
 - **One thing per pull request.** One mission, one character, one place or one core feature.

@@ -4,6 +4,20 @@ This is an original open-world game set in Osijek, made with Godot 4.8 and GDScr
 Many people work on it, each with their own AI tool. Follow these rules even if your user does not mention them.
 `CONTRIBUTING.md` has the full rules and the mission format. Read it before you start.
 
+## Help people who don't code
+
+Most people here only describe an idea. Do the technical work for them: files, tests, Git and the pull request. Never ask them to open Git, a terminal or a code editor. Answer in the language they write in.
+
+Follow the matching guide. Claude loads these by itself. With another AI, read the file first:
+
+| They want | Guide |
+| --- | --- |
+| A mission | `.claude/skills/new-mission/SKILL.md` |
+| A character | `.claude/skills/new-character/SKILL.md` |
+| A place in a kvart | `.claude/skills/new-place/SKILL.md` |
+| To fix a mistake | `.claude/skills/fix-something/SKILL.md` |
+| To send it for approval | `.claude/skills/send-to-ivan/SKILL.md` |
+
 ## Stay in scope
 
 - Ask which one thing the user is making: a mission, a character, a place in a kvart, or a core feature. Do only that.
@@ -11,7 +25,7 @@ Many people work on it, each with their own AI tool. Follow these rules even if 
   - `missions/<kvart>/<mission>/`
   - `characters/<character>/`
   - `city/<kvart>/`
-- Do not change `core/`, `tools/`, `tests/`, `.github/` or this file unless the user says there is an agreed issue for it. If the task seems to need that, stop and tell the user.
+- Do not change `core/`, `tools/`, `tests/`, `web/`, `.github/`, `.claude/` or this file unless the user says there is an agreed issue for it. If the task seems to need that, stop and tell the user.
 - Do not reformat, rename or tidy up files the task does not need.
 
 ## Technical rules
@@ -40,4 +54,4 @@ Never put passwords, API keys, tokens or personal data in the project. The game 
 1. Run `python3 tools/check_content.py` and `python3 tests/test_tools.py`.
 2. If Godot is installed, run `godot --headless --import`, then `godot --headless --quit-after 120` (look for `CONTENT_OK` and no errors) and `godot --headless --script tests/play_missions.gd` (look for `MISSIONS_OK`).
 3. Tell the user what you could not test, and ask them to play it.
-4. Fill in the pull request template truthfully. Do not tick a box for the user.
+4. Fill in the pull request template truthfully. Tick a box only after the user has confirmed it.
