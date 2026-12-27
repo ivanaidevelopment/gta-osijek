@@ -5,8 +5,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-ROOT = Path(__file__).parent.parent
+ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
+import check_structure
 from check_content import check
 from pr_report import report
 
@@ -136,6 +137,58 @@ class PrReport(unittest.TestCase):
         self.assertNotIn("@all", text)
         self.assertNotIn("](", text)
         self.assertEqual(1, text.count("risk:"))
+
+
+class CheckStructure(unittest.TestCase):
+    GOOD = "class_name {name}\nextends Node\n## What it is for.\n\n\n{body}\n"
+
+    def problems(self, file, body="", name=None):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            shutil.copytree(ROOT / "core", root / "core")
+            path = root / file
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(self.GOOD.format(name=name, body=body) if name else body, encoding="utf-8")
+            return "\n".join(check_structure.check(root))
+
+    def test_repository_is_clean(self):
+        self.assertEqual([], check_structure.check(ROOT))
+
+    def test_good_script_passes(self):
+        self.assertEqual("", self.problems("core/ui/phone_screen.gd", "var mission: MissionData", "PhoneScreen"))
+        self.assertEqual("", self.problems("core/ui/phone_screen.gd", "# see World and get_parent()", "PhoneScreen"))
+
+    def test_messy_scripts_are_caught(self):
+        for file, body, name, expected in (
+            ("core/ui/phone.gd", "var world: World", "Phone", "must not use core/world/"),
+            ("core/ui/phone.gd", "var x := load('res://core/player/player.tscn')", "Phone", "must not use core/player/"),
+            ("core/ui/phone.gd", "var x := get_parent()", "Phone", "line 6 reaches up the scene tree"),
+            ("core/ui/phone.gd", 'var x := $"../Player"', "Phone", "reaches up the scene tree"),
+            ("core/ui/phone.gd", 'var x := get_node("/root/Main")', "Phone", "fixed node path"),
+            ("core/ui/phone.gd", '@warning_ignore("unused_variable")', "Phone", "hides a warning"),
+            ("core/ui/phone.gd", "var x := JavaScriptBridge", "Phone", "Only core/platform/"),
+            ("core/ui/phone.gd", "\n" * 300, "Phone", "longer than 250 lines"),
+            ("core/ui/telephone.gd", "", "Phone", "must be called phone.gd"),
+            ("core/ui/phone.gd", "extends Node", None, "needs a class_name"),
+            ("core/utils/phone.gd", "", "Phone", "A new part is Ivan's decision"),
+            ("core/phone.gd", "", "Phone", "A new part is Ivan's decision"),
+            ("missions/jug2/x/phone.gd", "", "Phone", "Content folders hold only content"),
+            ("city/jug2/a.tscn", '[ext_resource type="Script" path="res://x.gd"]', None, "runs a script"),
+            ("city/jug2/a.tscn", '[sub_resource type="GDScript" id="1"]', None, "script inside the scene"),
+            ("addons/x/plugin.cfg", "", None, "plugins need an agreed issue"),
+            ("core/ui/Phone.gd", "", "Phone", "small letters"),
+        ):
+            with self.subTest(expected=expected, body=body[:40]):
+                self.assertIn(expected, self.problems(file, body, name))
+
+    def test_settings_stay_strict(self):
+        settings = (ROOT / "project.godot").read_text(encoding="utf-8")
+        for changed_settings, expected in (
+            (settings + "\n[autoload]\n\nGame=\"*res://x.gd\"\n", "autoload"),
+            (settings.replace("untyped_declaration=2", "untyped_declaration=0"), "untyped_declaration weaker"),
+            (settings.replace("gdscript/warnings/", "gdscript/other/"), "every GDScript warning"),
+        ):
+            self.assertIn(expected, "\n".join(check_structure.settings_problems(changed_settings)))
 
 
 class Website(unittest.TestCase):

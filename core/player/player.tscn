@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://ddolr61p1xxij"]
+
+[ext_resource type="Script" uid="uid://b2ruj0wot6hb4" path="res://core/player/player.gd" id="1_player"]
+[ext_resource type="Script" uid="uid://ds5sejwlpuhco" path="res://core/player/touch_stick.gd" id="2_touch"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_body"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_player")
+
+[node name="Body" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_body")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="Camera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.866, 0.5, 0, -0.5, 0.866, 0, 7, 11)
+current = true
+
+[node name="TouchStick" type="Node" parent="."]
+script = ExtResource("2_touch")

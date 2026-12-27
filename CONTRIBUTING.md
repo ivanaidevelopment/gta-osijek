@@ -49,7 +49,7 @@ Every step needs `text`, the task shown on screen. A step can also have `time_li
 
 Points are `[x, z]` in metres, counted from the middle of the mission's kvart. The player walks 6 metres per second. `reward.money` is 0 to 1000.
 
-`godot --headless --script tests/play_missions.gd` plays every mission and says if one can't be finished.
+`tools/game.sh test` plays every mission and says if one can't be finished.
 
 There are no cars yet, so there are no driving missions yet.
 

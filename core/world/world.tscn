@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://cdedt831j87w3"]
+
+[ext_resource type="Script" uid="uid://d1b8txhef54i7" path="res://core/world/world.gd" id="1_world"]
+
+[sub_resource type="Environment" id="Environment_sky"]
+background_mode = 1
+background_color = Color(0.55, 0.72, 0.88, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.7, 0.75, 0.85, 1)
+ambient_light_energy = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_land"]
+albedo_color = Color(0.42, 0.45, 0.38, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_land"]
+material = SubResource("StandardMaterial3D_land")
+size = Vector2(12000, 12000)
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_land"]
+
+[node name="World" type="Node3D"]
+script = ExtResource("1_world")
+
+[node name="Sky" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_sky")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0.866, 0, -0.866, 0.5, 0, 20, 0)
+
+[node name="Land" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Land"]
+mesh = SubResource("PlaneMesh_land")
+
+[node name="Collision" type="CollisionShape3D" parent="Land"]
+shape = SubResource("WorldBoundaryShape3D_land")

@@ -20,6 +20,8 @@ For each open pull request that is not a draft:
    - real people, real companies, or anything from GTA or other games
    - insults or hate in either language, private data, links to other sites
    - art, sound or models without a source and licence in `CREDITS.md`
+   - code that breaks `docs/ARCHITECTURE.md`, or a hack from the list in the `code-structure` skill
+   - a check, test or warning that was made weaker
    - Croatian that is wrong or stiff, and missions that can't be fun
 4. Is "I played this version myself" ticked?
 

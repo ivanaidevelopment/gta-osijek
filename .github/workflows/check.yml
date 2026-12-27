@@ -13,51 +13,29 @@ concurrency:
   group: check-${{ github.ref }}
   cancel-in-progress: true
 
-env:
-  GODOT: 4.8-stable
-
 jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
-      - name: Check content files
-        run: |
-          python3 tools/check_content.py
-          python3 tests/test_tools.py
       - uses: actions/cache@v6
-        id: godot
         with:
-          path: ~/godot
-          key: godot-web-${{ env.GODOT }}
-      - name: Download Godot
-        if: steps.godot.outputs.cache-hit != 'true'
-        run: |
-          mkdir -p ~/godot /tmp/dl && cd /tmp/dl
-          base=https://github.com/godotengine/godot/releases/download/$GODOT
-          for file in "Godot_v${GODOT}_linux.x86_64.zip" "Godot_v${GODOT}_export_templates.tpz" SHA512-SUMS.txt; do
-            curl -fsSLO --retry 3 "$base/$file"
-          done
-          sha512sum --check --ignore-missing --strict SHA512-SUMS.txt
-          unzip -q "Godot_v${GODOT}_linux.x86_64.zip"
-          mv "Godot_v${GODOT}_linux.x86_64" ~/godot/godot
-          unzip -qj "Godot_v${GODOT}_export_templates.tpz" templates/web_nothreads_release.zip -d ~/godot
+          path: |
+            ~/.cache/osijek-*
+            ~/.local/share/godot/export_templates
+          key: tools-${{ hashFiles('tools/godot_version.txt', 'tools/requirements.txt', 'tools/get_*.sh') }}
+      - name: Run every check and play every mission
+        run: tools/game.sh test
       - name: Build the web version
         run: |
-          templates=~/.local/share/godot/export_templates/${GODOT/-/.}
-          mkdir -p "$templates" build/web
-          cp ~/godot/web_nothreads_release.zip "$templates/"
-          ~/godot/godot --headless --import
-          ~/godot/godot --headless --export-release Web build/web/index.html
+          tools/get_web_templates.sh
+          mkdir -p build/web
+          "$(tools/get_godot.sh)" --headless --export-release Web build/web/index.html
           cp web/*.* build/web/
-      - name: Play every mission
-        run: |
-          timeout 300 ~/godot/godot --headless --script tests/play_missions.gd 2>&1 | tee missions.log
-          grep -q MISSIONS_OK missions.log
       - name: Start the built game and make sure everything loads
         run: |
-          ~/godot/godot --headless --main-pack build/web/index.pck --quit-after 120 2>&1 | tee run.log
+          "$(tools/get_godot.sh)" --headless --main-pack build/web/index.pck --quit-after 120 2>&1 | tee run.log
           grep -q CONTENT_OK run.log
           ! grep -E 'SCRIPT ERROR|ERROR:' run.log
       - uses: actions/upload-artifact@v7

@@ -15,7 +15,7 @@ It is an original game: it is not connected to Rockstar Games or Take-Two.
 | Characters | `characters/<character>/` | A text editor, or Blender for models |
 | Places | `places/<kvart>/<place>/` | A text editor |
 | Kvart maps | `city/<kvart>/` | Godot, agreed with Ivan |
-| Core game | `core/` | GDScript |
+| Core game | `core/` | GDScript, see [how the code is built](docs/ARCHITECTURE.md) |
 
 Jug 2 is being built first. Every kvart whose `kvart.json` says `"status": "open"` is looking for a maintainer.
 

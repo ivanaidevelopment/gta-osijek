@@ -2,7 +2,7 @@
 # Downloads the Godot version this project uses, for AI tools and Linux computers.
 # Prints the path of the program. Usage: godot=$(tools/get_godot.sh)
 set -euo pipefail
-version=4.8-stable
+version=$(cat "$(dirname "$0")/godot_version.txt")
 folder="${XDG_CACHE_HOME:-$HOME/.cache}/osijek-godot-$version"
 program="$folder/Godot_v${version}_linux.x86_64"
 if [ ! -x "$program" ]; then
