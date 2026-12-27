@@ -75,33 +75,55 @@ def changed(name, status="added"):
 
 
 class PrReport(unittest.TestCase):
-    def test_single_mission_is_simple(self):
-        text = report([changed("missions/retfala/race/mission.json")], "success", "https://x/pr-1/")
-        self.assertIn("Stays inside one part", text)
-        self.assertIn("retfala / race", text)
+    def risk(self, *files, result="success", by_owner=False):
+        return report(list(files), result, "https://x/pr-1/", by_owner).split("risk:")[1].split()[0]
 
-    def test_code_in_content_is_flagged(self):
-        self.assertIn("Contains code", report([changed("city/jug2/tram.gd")], "success", ""))
+    def test_new_mission_with_its_character_is_low_risk(self):
+        files = [changed("missions/retfala/race/mission.json"), changed("characters/ana/character.json"), changed("CREDITS.md", "modified")]
+        self.assertEqual("low", self.risk(*files))
+        self.assertIn("https://x/pr-1/?mission=retfala.race\n", report(files, "success", "https://x/pr-1/"))
 
-    def test_ai_instructions_are_flagged(self):
-        for name in ("AGENTS.md", "city/retfala/CLAUDE.md", "missions/jug2/x/.claude/settings.json"):
-            self.assertIn("instructions for AI", report([changed(name)], "success", ""))
-        self.assertNotIn("instructions for AI", report([changed("city/jug2/a.png")], "success", ""))
+    def test_play_link_for_a_kvart(self):
+        self.assertIn("?kvart=jug2\n", report([changed("city/jug2/jug2.tscn", "modified")], "success", "https://x/"))
 
-    def test_risky_change_is_flagged(self):
-        text = report([changed("core/main.gd", "removed"), changed("city/jug2/kvart.json")], "failure", "https://x")
-        for part in ("Checks failed", "every kvart", "more than one part", "Deletes 1"):
-            self.assertIn(part, text)
-        self.assertNotIn("Play it", text)
+    def test_failed_checks_are_high_risk_without_play_link(self):
+        text = report([changed("city/jug2/kvart.json")], "failure", "https://x")
+        self.assertIn("risk:high", text)
+        self.assertNotIn("Play it:", text)
+
+    def test_shared_parts_are_only_for_the_owner(self):
+        for name in ("core/main.gd", "tools/check_content.py", ".github/workflows/check.yml", "web/ai.js", "AGENTS.md"):
+            self.assertEqual("high", self.risk(changed(name)), name)
+            self.assertEqual("medium", self.risk(changed(name), by_owner=True), name)
+
+    def test_medium_risks(self):
+        for files in (
+            [changed("city/jug2/tram.gd")],
+            [changed("missions/jug2/a/mission.json"), changed("missions/jug2/b/mission.json")],
+            [changed("missions/jug2/a/mission.json"), changed("city/jug2/jug2.tscn", "modified")],
+            [changed("characters/barista/character.json", "modified")],
+            [changed("city/jug2/old.tscn", "removed")],
+            [changed("city/retfala/CLAUDE.md")],
+            [changed("missions/jug2/x/.claude/settings.json")],
+        ):
+            self.assertEqual("medium", self.risk(*files), files)
 
     def test_move_out_of_core_is_flagged(self):
         moved = {"filename": "city/jug2/a.gd", "previous_filename": "core/a.gd", "status": "renamed"}
-        self.assertIn("every kvart", report([moved], "success", ""))
+        self.assertEqual("high", self.risk(moved))
 
     def test_file_names_cannot_inject(self):
-        text = report([changed("characters/@all|[x](y)/a.png")], "success", "")
+        text = report([changed("characters/@all|[x](y)/a.png"), changed("missions/a/--> risk:low/mission.json")], "success", "https://x/")
         self.assertNotIn("@all", text)
         self.assertNotIn("](", text)
+        self.assertEqual(1, text.count("risk:"))
+
+
+class Website(unittest.TestCase):
+    def test_every_kvart_can_be_chosen(self):
+        page = (ROOT / "web/ai.js").read_text(encoding="utf-8")
+        for file in (ROOT / "city").glob("*/kvart.json"):
+            self.assertIn(f'"{json.loads(file.read_text(encoding="utf-8"))["name"]}"', page)
 
 
 if __name__ == "__main__":
