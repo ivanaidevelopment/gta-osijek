@@ -1,5 +1,3 @@
-const REPOSITORY = "ivanaidevelopment/gta-osijek";
-const KVARTS = ["Jug 2", "Retfala", "Sjenjak", "Novi grad", "Gornji grad", "Tvrđa", "Donji grad", "Industrijska četvrt"];
 const WORDS = {
   hr: {
     back: "← Natrag u igru",
@@ -61,7 +59,7 @@ const part = document.getElementById("part");
 const kvart = document.getElementById("kvart");
 const idea = document.getElementById("idea");
 const copy = document.getElementById("copy");
-for (const name of KVARTS) kvart.add(new Option(name, name));
+for (const name of Object.values(KVARTS)) kvart.add(new Option(name, name));
 
 function message() {
   const start = START[language];
@@ -71,8 +69,7 @@ function message() {
 }
 
 function update() {
-  const query = new URLSearchParams({ prompt: message(), repositories: REPOSITORY });
-  document.getElementById("claude").href = `https://claude.ai/code?${String(query).replaceAll("+", "%20")}`;
+  document.getElementById("claude").href = claudeLink(message());
 }
 
 for (const field of [part, kvart, idea]) field.addEventListener("input", update);

@@ -22,6 +22,7 @@ Follow the matching guide. Claude loads these by itself. With another AI, read t
 | To change the core game (Ivan only) | `.claude/skills/core-feature/SKILL.md` |
 | To write or change any code | `.claude/skills/code-structure/SKILL.md` |
 | To move to a new Godot (Ivan only) | `.claude/skills/upgrade-godot/SKILL.md` |
+| To give someone a role (Ivan only) | `.claude/skills/give-role/SKILL.md` |
 | To review what others sent (for Ivan) | `.claude/skills/review-changes/SKILL.md` |
 
 ## See and test the game

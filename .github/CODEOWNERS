@@ -1,6 +1,5 @@
-# The last matching line wins. Ivan approves everything to begin with.
-* @ivanaidevelopment
-
-# When a kvart has a trusted maintainer (with write access), add for example:
-# /city/retfala/      @ivanaidevelopment @their-login
+# Who has to approve what. The last matching line wins.
+# Roles are two lines for each kvart, see .claude/skills/give-role/SKILL.md:
 # /missions/retfala/  @ivanaidevelopment @their-login
+# /places/retfala/    @ivanaidevelopment @their-login
+* @ivanaidevelopment
