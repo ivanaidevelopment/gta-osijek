@@ -104,7 +104,7 @@ def scene_problems(relative, source):
         problems.append("has a script inside the scene. Save it as its own .gd file")
     if relative.parts[0] in CONTENT_FOLDERS and re.search(r'type="Script"', source):
         problems.append("runs a script. Scenes of kvarts and characters hold only looks and collisions")
-    if relative.parts[0] == "core" and not re.search(r'^\[gd_scene [^\]]*uid="uid://', source, re.M):
+    if relative.parts[0] == "core" and not re.search(r'^\[gd_(scene|resource) [^\]]*uid="uid://', source, re.M):
         problems.append("has no uid. Save it once in the Godot editor")
     return problems
 

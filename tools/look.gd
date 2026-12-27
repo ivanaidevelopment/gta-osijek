@@ -21,6 +21,7 @@ func _initialize() -> void:
 	_game = MAIN_SCENE.instantiate()
 	root.add_child(_game)
 	await _settle()
+	_game.play()
 	var kvart_id := wanted[1] if wanted.size() > 1 else ""
 	if not _game.library.kvarts.has(kvart_id):
 		printerr("Unknown kvart. Choose one of: ", ", ".join(_game.library.kvarts.keys()))

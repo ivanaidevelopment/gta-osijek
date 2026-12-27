@@ -19,6 +19,7 @@ func _initialize() -> void:
 	_game = MAIN_SCENE.instantiate()
 	root.add_child(_game)
 	await _wait()
+	_game.play()
 	for key: Key in [KEY_W, KEY_UP]:
 		await _check_walk(_key(key, true), _key(key, false), "key " + OS.get_keycode_string(key))
 	await _check_walk(
@@ -94,7 +95,7 @@ func _check_turning() -> void:
 func _check_language(language: String, expected: String) -> void:
 	TranslationServer.set_locale(language)
 	await _wait()
-	var task: Label = _game.get_node("Hud/Task")
+	var task: Label = _game.get_node("Hud/TaskBox/Rows/Task")
 	if not task.text.begins_with(expected):
 		_problems.append("in %s the screen says: %s" % [language, task.text])
 

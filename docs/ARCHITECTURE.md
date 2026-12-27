@@ -22,8 +22,8 @@ Content never holds scripts. The game never names one mission, place, character 
 | `content/` | Reads content files into typed classes | nothing |
 | `platform/` | Talks to the browser and the device | nothing |
 | `player/` | Moves the player, shows the body and holds the camera and touch controls | nothing |
-| `progress/` | Remembers what the player earned and finished | nothing |
-| `world/` | Builds the city from content | `content` |
+| `progress/` | Remembers what the player earned, finished and did | nothing |
+| `world/` | Builds the city from content and keeps its time of day | `content` |
 | `missions/` | Plays missions | `content`, `progress` |
 | `ui/` | Shows things on the screen, never changes the game | `content`, `missions` |
 | `main/` | Creates the parts and connects them | all |
@@ -31,6 +31,19 @@ Content never holds scripts. The game never names one mission, place, character 
 A scene, its script and everything only it needs are in the same folder.
 
 The player is four small parts: `player.gd` moves the body, `player_look.gd` plays the movements of the model, `follow_camera.gd` is the camera and `touch_controls.tscn` presses the same actions as the keys. The model itself is content: `main.gd` passes in the one from `characters/`.
+
+### Inside `ui/`
+
+| Folder | What it holds |
+| --- | --- |
+| `hud/` | The screen while playing: task, clock, health, money, subtitles, announcements |
+| `menu/` | The title screen and the pause menu, with one scene for each page |
+| `map/` | The minimap and the big map |
+| `look/` | The theme, fonts and pictures. Colours and sizes belong in `game_theme.tres` |
+
+A new page is its own scene in `menu/`, added under `Pages` in `game_menu.tscn` and connected to a button in `game_menu.gd`. The controls page lists the actions of the project settings by itself, and a new action only needs its Croatian name in `hr.po`.
+
+**Placeholder:** the health bar is always full, because nothing can hurt the player yet. Connect it when health exists.
 
 ## How the parts talk
 
@@ -64,6 +77,9 @@ So the mission runner does not know that a screen exists. A new screen, a sound 
 | The buildings of a kvart are one `.glb` model | Everything uses one small palette picture, so a phone draws it in few steps. A mesh whose name ends in `-colonly` becomes the solid shape. |
 | The legs of the player are a ray, not part of the capsule | It is Godot's own way to walk over kerbs and steps. |
 | Step types share one class | All three mean "reach a spot". When the first step needs different behaviour, give each type its own class in `core/missions/steps/`, chosen by `MissionStepData.Type`. |
+| The menu pauses the whole game | `main.gd` uses Godot's own pause, and only the menu keeps running. No other part has to know that a menu exists. |
+| Maps are pictures of the real city from above | Everything contributors build is on the map by itself. A picture is only taken when the map moves, so phones stay fast. Things that don't belong on maps are on the render layer "Not on maps". |
+| The screen is designed at 720 x 720 and grows | Godot recommends a square base for games that run both upright and sideways, so text is readable on phones. |
 
 ## Staying upgradable
 

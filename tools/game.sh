@@ -40,6 +40,7 @@ run_tests() {
   run_godot UNIT_TESTS_OK "a unit test does not pass, see above" --script tests/run_unit_tests.gd
   run_godot CONTENT_OK "the game does not start cleanly, see above" --quit-after 60
   run_godot CONTROLS_OK "walking or a language does not work, see above" --script tests/play_controls.gd
+  run_godot MENUS_OK "a menu does not work, see above" --script tests/play_menus.gd
   run_godot MISSIONS_OK "a mission can't be played, see above" --script tests/play_missions.gd
   echo "ALL GOOD"
 }

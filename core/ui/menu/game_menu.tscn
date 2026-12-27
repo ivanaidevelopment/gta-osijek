@@ -1,0 +1,207 @@
+[gd_scene format=3 uid="uid://ceh0bmidwkl5x"]
+
+[ext_resource type="Script" uid="uid://c8vlfhx3cwqkn" path="res://core/ui/menu/game_menu.gd" id="1_menu"]
+[ext_resource type="Texture2D" uid="uid://bffhfk08rxvi7" path="res://core/ui/look/osijek_dusk.svg" id="2_art"]
+[ext_resource type="Script" uid="uid://c6cref0jd1rdc" path="res://core/ui/menu/menu_list.gd" id="3_list"]
+[ext_resource type="PackedScene" uid="uid://bdyfnxtrb7gtn" path="res://core/ui/map/map_page.tscn" id="4_map"]
+[ext_resource type="PackedScene" uid="uid://pwnl51hlsm2j" path="res://core/ui/menu/brief_page.tscn" id="5_brief"]
+[ext_resource type="PackedScene" uid="uid://p3fyp47rrmy7" path="res://core/ui/menu/stats_page.tscn" id="6_stats"]
+[ext_resource type="PackedScene" uid="uid://c3npy0ao2cvfn" path="res://core/ui/menu/options_page.tscn" id="7_options"]
+[ext_resource type="PackedScene" uid="uid://b8edp53n7b4w5" path="res://core/ui/menu/controls_page.tscn" id="8_controls"]
+
+[node name="GameMenu" type="CanvasLayer"]
+process_mode = 3
+layer = 10
+visible = false
+script = ExtResource("1_menu")
+
+[node name="Art" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource("2_art")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Shade" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.043, 0.027, 0.086, 0.78)
+
+[node name="Margin" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 20
+
+[node name="Rows" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Heading" type="Label" parent="Margin/Rows"]
+layout_mode = 2
+theme_type_variation = &"Heading"
+
+[node name="Pages" type="MarginContainer" parent="Margin/Rows"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="Title" type="VBoxContainer" parent="Margin/Rows/Pages"]
+visible = false
+custom_maximum_size = Vector2(620, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_constants/separation = 2
+script = ExtResource("3_list")
+
+[node name="Start" type="Button" parent="Margin/Rows/Pages/Title"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+text = "Start game"
+alignment = 0
+
+[node name="Options" type="Button" parent="Margin/Rows/Pages/Title"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+text = "Options"
+alignment = 0
+
+[node name="Controls" type="Button" parent="Margin/Rows/Pages/Title"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+text = "Controls"
+alignment = 0
+
+[node name="Make" type="Button" parent="Margin/Rows/Pages/Title"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+text = "Make something with AI"
+alignment = 0
+
+[node name="Requests" type="Button" parent="Margin/Rows/Pages/Title"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+text = "Requests"
+alignment = 0
+
+[node name="Pause" type="VBoxContainer" parent="Margin/Rows/Pages"]
+visible = false
+custom_maximum_size = Vector2(620, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_constants/separation = 2
+script = ExtResource("3_list")
+
+[node name="Resume" type="Button" parent="Margin/Rows/Pages/Pause"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+text = "Resume"
+alignment = 0
+
+[node name="Map" type="Button" parent="Margin/Rows/Pages/Pause"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+text = "Map"
+alignment = 0
+
+[node name="Brief" type="Button" parent="Margin/Rows/Pages/Pause"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+text = "Brief"
+alignment = 0
+
+[node name="Stats" type="Button" parent="Margin/Rows/Pages/Pause"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+text = "Stats"
+alignment = 0
+
+[node name="Options" type="Button" parent="Margin/Rows/Pages/Pause"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+text = "Options"
+alignment = 0
+
+[node name="Controls" type="Button" parent="Margin/Rows/Pages/Pause"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+text = "Controls"
+alignment = 0
+
+[node name="Make" type="Button" parent="Margin/Rows/Pages/Pause"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+text = "Make something with AI"
+alignment = 0
+
+[node name="Leave" type="Button" parent="Margin/Rows/Pages/Pause"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+text = "Main menu"
+alignment = 0
+
+[node name="Leave" type="VBoxContainer" parent="Margin/Rows/Pages"]
+visible = false
+custom_maximum_size = Vector2(620, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_constants/separation = 2
+script = ExtResource("3_list")
+
+[node name="Warning" type="Label" parent="Margin/Rows/Pages/Leave"]
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+text = "The game can't save yet. If you go to the main menu, you start again from the beginning."
+theme_override_font_sizes/font_size = 32
+autowrap_mode = 3
+
+[node name="Confirm" type="Button" parent="Margin/Rows/Pages/Leave"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+text = "Go to the main menu"
+alignment = 0
+
+[node name="Map" parent="Margin/Rows/Pages" instance=ExtResource("4_map")]
+visible = false
+layout_mode = 2
+
+[node name="Brief" parent="Margin/Rows/Pages" instance=ExtResource("5_brief")]
+visible = false
+layout_mode = 2
+custom_maximum_size = Vector2(760, -1)
+size_flags_horizontal = 3
+
+[node name="Stats" parent="Margin/Rows/Pages" instance=ExtResource("6_stats")]
+visible = false
+layout_mode = 2
+custom_maximum_size = Vector2(760, -1)
+size_flags_horizontal = 3
+
+[node name="Options" parent="Margin/Rows/Pages" instance=ExtResource("7_options")]
+visible = false
+layout_mode = 2
+custom_maximum_size = Vector2(760, -1)
+size_flags_horizontal = 3
+
+[node name="Controls" parent="Margin/Rows/Pages" instance=ExtResource("8_controls")]
+visible = false
+layout_mode = 2
+custom_maximum_size = Vector2(760, -1)
+size_flags_horizontal = 3
+
+[node name="Back" type="Button" parent="Margin/Rows"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Back"
+alignment = 0

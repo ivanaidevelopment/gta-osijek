@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://b8edp53n7b4w5"]
+
+[ext_resource type="Script" uid="uid://cmoft0ds5tab8" path="res://core/ui/menu/controls_page.gd" id="1_page"]
+
+[node name="ControlsPage" type="VBoxContainer"]
+theme_override_constants/separation = 18
+script = ExtResource("1_page")
+
+[node name="Phone" type="Label" parent="."]
+layout_mode = 2
+text = "On a phone, drag your thumb over the screen to walk."
+theme_override_font_sizes/font_size = 32
+autowrap_mode = 3
+
+[node name="Keys" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 10

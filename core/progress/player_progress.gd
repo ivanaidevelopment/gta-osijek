@@ -17,3 +17,7 @@ func finish_mission(mission_id: String, reward_money: int) -> void:
 
 func has_finished(mission_id: String) -> bool:
 	return _finished_mission_ids.has(mission_id)
+
+
+func finished_mission_count() -> int:
+	return _finished_mission_ids.size()

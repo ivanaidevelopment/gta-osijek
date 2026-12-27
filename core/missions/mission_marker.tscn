@@ -15,5 +15,6 @@ height = 20.0
 
 [node name="MissionMarker" type="MeshInstance3D"]
 visible = false
+layers = 2
 mesh = SubResource("CylinderMesh_beam")
 script = ExtResource("1_marker")
