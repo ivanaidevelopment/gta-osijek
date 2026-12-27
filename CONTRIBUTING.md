@@ -3,10 +3,12 @@
 You can write in Croatian or English.
 
 1. **Say what you want to make.** Open an issue with "I want to make something" and wait for a yes, so two people do not build the same thing.
-2. **Copy an example.** `missions/jug2/first-coffee/` for a mission, `characters/barista/` for a character, `city/jug2/` for a kvart.
-3. **Check it.** Run `python3 tools/check_content.py`. It says what is wrong and in which file.
+2. **Copy an example.** `missions/jug2/first-coffee/` for a mission, `characters/barista/` for a character, `places/jug2/bus-stop/` for a place.
+3. **Check it.** Run `tools/game.sh test` on Linux, or `python3 tools/check_content.py` elsewhere. It says what is wrong and in which file.
 4. **Open a pull request.** Within a few minutes a review card appears with a link where anyone can play your version in the browser.
 5. **Ivan plays it and approves**, or asks for a change.
+
+The easy way is to let an AI do steps 2 to 4: [make something with AI](https://ivanaidevelopment.github.io/gta-osijek/ai.html).
 
 ## Rules
 
@@ -35,15 +37,42 @@ AI tools are welcome. The project's instructions for them are in `AGENTS.md`, an
 
 The folder name and the kvart make the `id`: `missions/retfala/night-race/` is `retfala.night-race`.
 
-| Step type | Needs | Meaning |
-| --- | --- | --- |
-| `go_to` | `target: [x, z]` | Walk or drive to a point |
-| `drive_to` | `target: [x, z]` | Arrive in a vehicle |
-| `talk_to` | `character` | Talk to a character |
-| `collect` | `item` | Pick something up |
+The player starts a mission by walking up to its `giver`, then does the steps in order.
 
-The game loads mission files already. Playing them step by step is the next core feature.
+| Step type | Needs | The step is done when |
+| --- | --- | --- |
+| `go_to` | `target` | The player reaches the point |
+| `collect` | `target`, `item` | The player reaches the item |
+| `talk_to` | `character` | The player reaches the character |
+
+Every step needs `text`, the task shown on screen. A step can also have `time_limit` in seconds (5 to 600) and `say`, lines spoken when the step is done. A mission can have an `intro`, lines spoken at the start. Write all text in Croatian and English: `{"hr": "...", "en": "..."}`.
+
+Points are `[x, z]` in metres, counted from the middle of the mission's kvart. The player walks 6 metres per second. `reward.money` is 0 to 1000.
+
+`tools/game.sh test` plays every mission and says if one can't be finished.
+
+There are no cars yet, so there are no driving missions yet.
+
+## A character
+
+`position` is `[x, z]` inside the character's kvart. Until there is a 3D model, `color` (like `#8c5a3c`) gives the placeholder its colour. To use a model, put a `.tscn` in the same folder and name it in `scene`.
+
+## A place
+
+A building, kiosk, park or anything else that stands in a kvart. The folder `places/retfala/park/` has the `id` `retfala.park`.
+
+`position` is the middle of the place, `[x, z]` inside the kvart. `turn` rotates it in degrees. `parts` are 1 to 60 simple shapes:
+
+| Field | Meaning |
+| --- | --- |
+| `shape` | `box`, `roof`, `cylinder`, `cone`, `ball` or `sign` |
+| `size` | `[width, height, depth]` in metres. Round shapes use the width for both directions |
+| `at` | `[x, height of the bottom, z]` from the middle of the place |
+| `color` | Like `#8c5a3c` |
+| `turn` | Optional, degrees |
+| `solid` | Optional, `false` lets the player walk through |
+| `text` | Only for a `sign` |
 
 ## A kvart
 
-One unit is one metre. `origin` in `kvart.json` places the kvart in the shared city, so neighbours line up. To take over an open kvart, open an issue first.
+One unit is one metre. `origin` in `kvart.json` places the kvart in the shared city, so neighbours line up. The origins are rough guesses until the real map is in. To take over an open kvart, open an issue first.

@@ -1,0 +1,19 @@
+# Croatian words of the game's own screen. The English text in the code is the key.
+msgid ""
+msgstr ""
+"Language: hr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "All missions are done"
+msgstr "Sve misije su gotove"
+
+msgid "Next mission: {title} ({meters} m)"
+msgstr "Sljedeća misija: {title} ({meters} m)"
+
+msgid "Too late! Go back and try again."
+msgstr "Prekasno! Vrati se i pokušaj ponovno."
+
+msgid "Mission complete! +{money} €"
+msgstr "Misija gotova! +{money} €"

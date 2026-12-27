@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Napravi nešto s AI-jem</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <nav><a href="./" data-words="back"></a><button id="language" type="button"></button></nav>
+  <h1 data-words="title"></h1>
+  <p data-words="lead"></p>
+
+  <section>
+    <h2 data-words="firstTitle"></h2>
+    <p data-words="firstText"></p>
+    <div class="row">
+      <a class="button" href="https://github.com/signup" target="_blank" rel="noopener" data-words="account"></a>
+      <a class="button" href="https://github.com/ivanaidevelopment/gta-osijek/invitations" target="_blank" rel="noopener" data-words="invite"></a>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-words="makeTitle"></h2>
+    <label for="part" data-words="part"></label>
+    <select id="part">
+      <option value="mission" data-words="mission"></option>
+      <option value="character" data-words="character"></option>
+      <option value="place" data-words="place"></option>
+      <option value="fix" data-words="fix"></option>
+    </select>
+    <label for="kvart" data-words="kvart"></label>
+    <select id="kvart"></select>
+    <label for="idea" data-words="idea"></label>
+    <textarea id="idea" maxlength="1500"></textarea>
+    <a class="button main wide" id="claude" target="_blank" rel="noopener" data-words="open"></a>
+    <p class="quiet" data-words="openNote"></p>
+  </section>
+
+  <section>
+    <h2 data-words="otherTitle"></h2>
+    <p data-words="otherText"></p>
+    <button id="copy" type="button" data-words="copy"></button>
+  </section>
+</main>
+<script src="words.js"></script>
+<script src="ai.js"></script>
+</body>
+</html>

@@ -11,9 +11,13 @@ Make the repository public first. On GitHub's free plan, Pages and rulesets do n
 
 ## Approve a change from your phone
 
-1. Open the pull request and read the review card.
-2. Tap **Play it** and try what the author describes.
-3. If the card has nothing under "Look closer at", approve and merge. If it lists something, read those files first.
+Ask Claude in the project to tell you about new changes and to merge the ones you like, or do it yourself:
+
+1. Open [Requests](https://ivanaidevelopment.github.io/gta-osijek/requests.html) from the game, and tap **Play**.
+2. 🟢 means new content only, no code, and all checks passed. 🟡 means read the points on the card first. 🔴 means don't approve yet.
+3. Tap **Approve on GitHub**, then approve and merge.
+
+The colours come from fixed rules, not from anyone reading the change, so 🟢 is not a promise.
 
 If a pull request changes `.github/`, `tools/` or `tests/`, its green check proves less, because it can change the checks themselves. The card marks these as "Project setup".
 

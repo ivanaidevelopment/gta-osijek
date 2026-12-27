@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://pnlnsiahqgvo"]
+
+[ext_resource type="Script" uid="uid://d0x1ob8ov2t3r" path="res://core/main/main.gd" id="1_main"]
+[ext_resource type="PackedScene" uid="uid://cdedt831j87w3" path="res://core/world/world.tscn" id="2_world"]
+[ext_resource type="PackedScene" uid="uid://ddolr61p1xxij" path="res://core/player/player.tscn" id="3_player"]
+[ext_resource type="Script" uid="uid://b0w8e8c12w6d4" path="res://core/missions/mission_runner.gd" id="4_runner"]
+[ext_resource type="PackedScene" uid="uid://5elkjwddxxs1" path="res://core/missions/mission_marker.tscn" id="5_marker"]
+[ext_resource type="PackedScene" uid="uid://bpou0j37s0ley" path="res://core/ui/hud.tscn" id="6_hud"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1_main")
+
+[node name="World" parent="." instance=ExtResource("2_world")]
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+
+[node name="MissionRunner" type="Node" parent="."]
+script = ExtResource("4_runner")
+
+[node name="MissionMarker" parent="." instance=ExtResource("5_marker")]
+
+[node name="Hud" parent="." instance=ExtResource("6_hud")]
