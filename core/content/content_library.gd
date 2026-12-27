@@ -63,6 +63,14 @@ func nearest_kvart(city_position: Vector3) -> KvartData:
 	return nearest
 
 
+## The character people play, or null when there is none.
+func player_character() -> CharacterData:
+	for character: CharacterData in characters.values():
+		if character.is_player():
+			return character
+	return null
+
+
 func character_position(character_id: String) -> Vector3:
 	var character := characters[character_id]
 	return to_city(character.kvart_id, character.position)

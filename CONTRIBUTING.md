@@ -47,7 +47,7 @@ The player starts a mission by walking up to its `giver`, then does the steps in
 
 Every step needs `text`, the task shown on screen. A step can also have `time_limit` in seconds (5 to 600) and `say`, lines spoken when the step is done. A mission can have an `intro`, lines spoken at the start. Write all text in Croatian and English: `{"hr": "...", "en": "..."}`.
 
-Points are `[x, z]` in metres, counted from the middle of the mission's kvart. The player walks 6 metres per second. `reward.money` is 0 to 1000.
+Points are `[x, z]` in metres, counted from the middle of the mission's kvart. The player runs 6 metres per second, and faster with Shift or the sprint button. `reward.money` is 0 to 1000.
 
 `tools/game.sh test` plays every mission and says if one can't be finished.
 
@@ -56,6 +56,8 @@ There are no cars yet, so there are no driving missions yet.
 ## A character
 
 `position` is `[x, z]` inside the character's kvart. Until there is a 3D model, `color` (like `#8c5a3c`) gives the placeholder its colour. To use a model, put a `.tscn` in the same folder and name it in `scene`.
+
+The model of the player also needs an `AnimationPlayer` with the movements `idle`, `walk`, `run`, `sprint`, `jump` and `fall`. It is 1.8 metres high, stands on `[0, 0, 0]` and faces `-z`.
 
 ## A place
 

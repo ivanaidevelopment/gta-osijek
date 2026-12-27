@@ -147,3 +147,12 @@ msgstr "Naprijed"
 
 msgid "Move Back"
 msgstr "Natrag"
+
+msgid "Jump"
+msgstr "Skok"
+
+msgid "Sprint"
+msgstr "Sprint"
+
+msgid "Walk"
+msgstr "Hodanje"

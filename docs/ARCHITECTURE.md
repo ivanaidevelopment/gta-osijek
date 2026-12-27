@@ -21,7 +21,7 @@ Content never holds scripts. The game never names one mission, place, character 
 | --- | --- | --- |
 | `content/` | Reads content files into typed classes | nothing |
 | `platform/` | Talks to the browser and the device | nothing |
-| `player/` | Moves the player | nothing |
+| `player/` | Moves the player, shows the body and holds the camera and touch controls | nothing |
 | `progress/` | Remembers what the player earned, finished and did | nothing |
 | `world/` | Builds the city from content and keeps its time of day | `content` |
 | `missions/` | Plays missions | `content`, `progress` |
@@ -29,6 +29,8 @@ Content never holds scripts. The game never names one mission, place, character 
 | `main/` | Creates the parts and connects them | all |
 
 A scene, its script and everything only it needs are in the same folder.
+
+The player is four small parts: `player.gd` moves the body, `player_look.gd` plays the movements of the model, `follow_camera.gd` is the camera and `touch_controls.tscn` presses the same actions as the keys. The model itself is content: `main.gd` passes in the one from `characters/`.
 
 ### Inside `ui/`
 
@@ -72,6 +74,8 @@ So the mission runner does not know that a screen exists. A new screen, a sound 
 | No autoloads | Godot advises them only for systems that stand alone. With one main scene, `main.gd` can pass everything in, and tests can create a part by itself. |
 | Our own small test runner | On 2026-12-27 neither GUT nor GdUnit4 had a finished release for Godot 4.8. When one does, `tests/unit/` can move to it. |
 | Folder names of content have dashes | They are the `id`, which appears in links and saved games. Scripts and scenes use `snake_case`. |
+| The buildings of a kvart are one `.glb` model | Everything uses one small palette picture, so a phone draws it in few steps. A mesh whose name ends in `-colonly` becomes the solid shape. |
+| The legs of the player are a ray, not part of the capsule | It is Godot's own way to walk over kerbs and steps. |
 | Step types share one class | All three mean "reach a spot". When the first step needs different behaviour, give each type its own class in `core/missions/steps/`, chosen by `MissionStepData.Type`. |
 | The menu pauses the whole game | `main.gd` uses Godot's own pause, and only the menu keeps running. No other part has to know that a menu exists. |
 | Maps are pictures of the real city from above | Everything contributors build is on the map by itself. A picture is only taken when the map moves, so phones stay fast. Things that don't belong on maps are on the render layer "Not on maps". |

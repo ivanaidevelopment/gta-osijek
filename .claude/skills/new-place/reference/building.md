@@ -1,6 +1,6 @@
 # Building from simple shapes
 
-`x` goes right (east), `z` goes towards the player (south). The camera always looks north, so **the front of a place is its south side, with the larger `z`**. Put doors, signs and benches there.
+`x` goes right (east), `z` goes towards the player (south). The player starts looking north and can walk around everything. **The front of a place is its south side, with the larger `z`**, unless a street is on another side. Put doors, signs and benches there.
 
 `at` is the middle of the part on the ground plan and the height of its **bottom**. A part on top of a wall 3 metres high has height 3.
 

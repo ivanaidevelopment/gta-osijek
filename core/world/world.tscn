@@ -7,7 +7,7 @@ background_mode = 1
 background_color = Color(0.55, 0.72, 0.88, 1)
 ambient_light_source = 2
 ambient_light_color = Color(0.7, 0.75, 0.85, 1)
-ambient_light_energy = 0.6
+ambient_light_energy = 0.75
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_land"]
 albedo_color = Color(0.42, 0.45, 0.38, 1)
@@ -15,8 +15,11 @@ albedo_color = Color(0.42, 0.45, 0.38, 1)
 [sub_resource type="PlaneMesh" id="PlaneMesh_land"]
 material = SubResource("StandardMaterial3D_land")
 size = Vector2(12000, 12000)
+subdivide_width = 63
+subdivide_depth = 63
 
-[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_land"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_land"]
+size = Vector3(12000, 10, 12000)
 
 [node name="World" type="Node3D"]
 script = ExtResource("1_world")
@@ -26,6 +29,11 @@ environment = SubResource("Environment_sky")
 
 [node name="Sun" type="DirectionalLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.5, 0.866, 0, -0.866, 0.5, 0, 20, 0)
+light_energy = 0.85
+shadow_enabled = true
+shadow_blur = 0.6
+directional_shadow_mode = 0
+directional_shadow_max_distance = 70.0
 
 [node name="Land" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
@@ -34,4 +42,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 mesh = SubResource("PlaneMesh_land")
 
 [node name="Collision" type="CollisionShape3D" parent="Land"]
-shape = SubResource("WorldBoundaryShape3D_land")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 0)
+shape = SubResource("BoxShape3D_land")

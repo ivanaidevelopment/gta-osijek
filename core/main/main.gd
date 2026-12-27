@@ -27,6 +27,7 @@ var _settings := GameSettings.load_from()
 func _ready() -> void:
 	library = ContentLibrary.load_from_project()
 	world.build(library)
+	_dress_player()
 	_connect_missions()
 	_connect_screen()
 	_connect_options()
@@ -37,6 +38,13 @@ func _ready() -> void:
 	else:
 		_open_title()
 	print("CONTENT_OK kvarts=%d places=%d missions=%d characters=%d" % _content_counts())
+
+
+func _dress_player() -> void:
+	var character := library.player_character()
+	if character != null and character.scene_path != "":
+		var model: PackedScene = load(character.scene_path)
+		player.wear(model)
 
 
 ## Only while playing. In the menu, the game is paused and the menu has the keys.

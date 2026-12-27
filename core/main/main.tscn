@@ -16,7 +16,6 @@ script = ExtResource("1_main")
 [node name="World" parent="." instance=ExtResource("2_world")]
 
 [node name="Player" parent="." instance=ExtResource("3_player")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
 
 [node name="MissionRunner" type="Node" parent="."]
 script = ExtResource("4_runner")
